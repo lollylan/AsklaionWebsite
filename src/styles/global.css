@@ -103,6 +103,82 @@
 .light .border-forge-accent\/50 { border-color: rgba(13, 148, 136, 0.4); }
 .light .border-academy-accent\/50 { border-color: rgba(217, 119, 6, 0.4); }
 
+/* Hinweisboxen mit Maskottchen (Callout.astro) */
+.callout {
+  --callout-rand: var(--color-dark-border);
+  --callout-flaeche: color-mix(in srgb, var(--color-dark-card) 60%, transparent);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: 1rem;
+  margin-block: 1.5rem;
+  padding-inline: 1rem 1.25rem;
+  border: 1px solid var(--callout-rand);
+  border-radius: 0.75rem;
+  background: var(--callout-flaeche);
+  overflow: hidden;
+}
+.callout--tipp,
+.callout--empfehlung,
+.callout--aufgabe {
+  --callout-rand: color-mix(in srgb, var(--color-forge-accent) 40%, transparent);
+  --callout-flaeche: color-mix(in srgb, var(--color-forge-accent) 9%, transparent);
+}
+.callout--hinweis {
+  --callout-rand: color-mix(in srgb, var(--color-academy-accent) 45%, transparent);
+  --callout-flaeche: color-mix(in srgb, var(--color-academy-accent) 9%, transparent);
+}
+.callout--achtung {
+  --callout-rand: color-mix(in srgb, var(--color-badge-hoch) 50%, transparent);
+  --callout-flaeche: color-mix(in srgb, var(--color-badge-hoch) 9%, transparent);
+}
+.callout__figur {
+  height: 5.5rem;
+  width: auto;
+  max-width: none;
+  margin-top: 0.625rem;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.28));
+  user-select: none;
+}
+.callout__text {
+  align-self: center;
+  padding-block: 0.875rem;
+  min-width: 0;
+}
+.callout__text > p + p {
+  margin-top: 0.5rem;
+}
+@media (max-width: 480px) {
+  .callout {
+    column-gap: 0.75rem;
+    padding-inline: 0.625rem 0.875rem;
+  }
+  .callout__figur {
+    height: 4rem;
+  }
+}
+/* Die Figur taucht aus dem Boxrand auf, sobald die Box ins Bild scrollt */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .callout__figur {
+      animation: callout-auftauchen cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+@keyframes callout-auftauchen {
+  from { transform: translateY(45%); }
+  to { transform: translateY(0); }
+}
+
+/* Maskottchen als freistehende Figur (Startseite, Kursabschluss) */
+.maskottchen {
+  width: auto;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.3));
+  user-select: none;
+}
+
 /* Noise texture overlay */
 .noise-overlay::after {
   content: '';

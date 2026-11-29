@@ -1,0 +1,43 @@
+---
+// Ersetzt <blockquote> in Lektionen. Beginnt das Zitat mit einem fetten Label
+// ("**Tipp:**", "**Wichtiger Hinweis:**" …), wird daraus eine Hinweisbox mit Maskottchen.
+// Zitate ohne Label (Prompt-Beispiele, Merksätze) bleiben normale Blockquotes.
+const base = import.meta.env.BASE_URL;
+const html = await Astro.slots.render('default');
+
+type Art = 'tipp' | 'hinweis' | 'achtung' | 'empfehlung' | 'wissen' | 'aufgabe';
+
+const WIDTHS: Record<Art, number> = {
+  tipp: 226, hinweis: 265, achtung: 338, empfehlung: 233, wissen: 313, aufgabe: 282,
+};
+
+const RULES: [RegExp, Art][] = [
+  [/^tipp\b/i, 'tipp'],
+  [/^(sicherheitshinweis|achtung|warnung|vorsicht)\b/i, 'achtung'],
+  [/^sobald ein programm patientendaten verarbeitet/i, 'achtung'],
+  [/^(wichtiger hinweis|wichtig|hinweis)\b/i, 'hinweis'],
+  [/^empfehlung\b/i, 'empfehlung'],
+  [/^(gut zu wissen|was ist )/i, 'wissen'],
+  [/^aufgabe\b/i, 'aufgabe'],
+];
+
+const label = html.match(/^\s*<p>\s*<strong>([^<]+)<\/strong>/)?.[1]?.trim() ?? '';
+const art = label ? RULES.find(([re]) => re.test(label))?.[1] : undefined;
+---
+
+{art ? (
+  <aside class={`callout callout--${art}`}>
+    <img
+      class="callout__figur"
+      src={`${base}images/maskottchen/${art}.webp`}
+      width={WIDTHS[art]}
+      height="300"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="callout__text"><Fragment set:html={html} /></div>
+  </aside>
+) : (
+  <blockquote><Fragment set:html={html} /></blockquote>
+)}

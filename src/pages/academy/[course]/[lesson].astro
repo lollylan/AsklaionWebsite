@@ -1,5 +1,6 @@
 ---
 import LessonLayout from '../../../layouts/LessonLayout.astro';
+import Callout from '../../../components/Callout.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -57,5 +58,5 @@ const { Content } = await render(entry);
   description={entry.data.description}
   videoUrl={entry.data.video_url}
 >
-  <Content />
+  <Content components={{ blockquote: Callout }} />
 </LessonLayout>

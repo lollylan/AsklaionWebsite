@@ -48,6 +48,24 @@ const LEVEL_COLORS: Record<string, string> = {
       <p class="text-text-secondary">{course.description}</p>
     </div>
 
+    <!-- Kurs abgeschlossen (wird per Script eingeblendet) -->
+    <div id="kurs-geschafft" hidden class="mb-8 flex items-end gap-5 px-5 rounded-xl border border-green-600/40 bg-green-600/10 overflow-hidden">
+      <img
+        class="maskottchen h-28 sm:h-32 mt-3 flex-shrink-0"
+        src={`${base}images/maskottchen/geschafft.webp`}
+        width="475"
+        height="520"
+        alt=""
+      />
+      <div class="self-center py-4">
+        <h2 class="text-lg font-bold text-text-primary">Kurs abgeschlossen</h2>
+        <p class="text-sm text-text-secondary mt-1">
+          Du hast {lessons.length === 1 ? 'die Lektion' : `alle ${lessons.length} Lektionen`} durchgearbeitet.
+          <a href={`${base}academy`} class="text-academy-accent hover:underline">Zurück zur Akademie</a>
+        </p>
+      </div>
+    </div>
+
     <!-- Lesson List -->
     <div class="space-y-3">
       <h2 class="text-lg font-bold text-text-primary mb-4">Lektionen</h2>
@@ -80,13 +98,19 @@ const LEVEL_COLORS: Record<string, string> = {
   </div>
 
   <script define:vars={{ courseSlug: course.slug }}>
-    document.querySelectorAll('.lesson-number').forEach(el => {
+    const nummern = document.querySelectorAll('.lesson-number');
+    let erledigt = 0;
+    nummern.forEach(el => {
       const num = el.getAttribute('data-lesson-num');
       if (num && localStorage.getItem(`academy_${courseSlug}_lesson_${num}`) === 'completed') {
+        erledigt++;
         el.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>';
         el.classList.remove('bg-dark-border', 'text-text-secondary');
         el.classList.add('bg-green-500', 'text-white');
       }
     });
+    if (nummern.length > 0 && erledigt === nummern.length) {
+      document.getElementById('kurs-geschafft').hidden = false;
+    }
   </script>
 </BaseLayout>
