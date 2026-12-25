@@ -1,0 +1,14 @@
+{
+  "name": "Klepi Volley",
+  "slug": "klepivolley",
+  "category": "game",
+  "tags": ["Spiel", "Volleyball"],
+  "anforderung": "WEBAPP",
+  "description": "Klepi Volley ist Volleyball in der Hausarztpraxis nach dem Vorbild von Blobby Volley: zwei Klepis, ein Ball und ein Fieberthermometer als Netz. Nach höchstens drei Berührungen muss der Ball rüber, und je länger der Ballwechsel dauert, desto höher steigt das Fieber. Gespielt wird allein gegen den Computer (Praktikant, Assistenzarzt oder Chefarzt), zu zweit an einem Gerät oder über zwei Geräte per Einladungslink. Zur Wahl stehen vier Räume vom Wartezimmer bis zum Labor, acht Farben für die Klepis und neben dem Volleyball auch Tablette oder Virus als Ball. Gesteuert wird mit Tastatur, Gamepad oder Touch, auf dem Handy am besten im Querformat. Ohne Installation, ohne Anmeldung und ohne Cookies.",
+  "github_url": "https://github.com/lollylan/KlepiVolley",
+  "demo_url": "https://lollylan.github.io/KlepiVolley/",
+  "demo_label": "Im Browser spielen",
+  "video_url": "",
+  "academy_course_slug": null,
+  "screenshot": "/images/klepivolley.webp"
+}

@@ -42,7 +42,7 @@ const BADGE_COLORS: Record<string, string> = {
         </div>
       ) : (
         <div class="aspect-video rounded-xl overflow-hidden bg-forge-bg/50 border border-dark-border mb-6 flex items-center justify-center">
-          <span class="text-sm font-medium text-text-muted opacity-40 uppercase tracking-wider">{program.category === 'webapp' ? 'Web-App' : 'Desktop'}</span>
+          <span class="text-sm font-medium text-text-muted opacity-40 uppercase tracking-wider">{program.category === 'game' ? 'Spiel' : program.category === 'webapp' ? 'Web-App' : 'Desktop'}</span>
         </div>
       )}
     </div>

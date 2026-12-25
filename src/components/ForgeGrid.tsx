@@ -5,7 +5,7 @@ const base = import.meta.env.BASE_URL;
 interface Program {
   name: string;
   slug: string;
-  category: 'install' | 'webapp';
+  category: 'install' | 'webapp' | 'game';
   tags: string[];
   anforderung: 'GERING' | 'MITTEL' | 'HOCH' | 'WEBAPP';
   description: string;
@@ -24,7 +24,7 @@ const BADGE_COLORS: Record<string, string> = {
   WEBAPP: 'bg-badge-webapp/20 text-badge-webapp',
 };
 
-const ALL_TAGS = ['Alle', 'KI', 'Planung', 'Kommunikation', 'Spiel', 'Fitness', 'Organisation', 'Transkription', 'Fax', 'Hausbesuche', 'Personalplanung', 'Impfplanung', 'Bingo', 'Tower Defense', 'Mikrobewegung'];
+const ALL_TAGS = ['Alle', 'KI', 'Planung', 'Kommunikation', 'Spiel', 'Fitness', 'Organisation', 'Transkription', 'Fax', 'Hausbesuche', 'Personalplanung', 'Impfplanung', 'Bingo', 'Tower Defense', 'Volleyball', 'Mikrobewegung'];
 
 export default function ForgeGrid({ programs }: Props) {
   const [activeTag, setActiveTag] = useState('Alle');
@@ -39,6 +39,7 @@ export default function ForgeGrid({ programs }: Props) {
 
   const installPrograms = filtered.filter(p => p.category === 'install');
   const webappPrograms = filtered.filter(p => p.category === 'webapp');
+  const gamePrograms = filtered.filter(p => p.category === 'game');
 
   return (
     <div>
@@ -87,6 +88,20 @@ export default function ForgeGrid({ programs }: Props) {
         </section>
       )}
 
+      {/* Spiele */}
+      {gamePrograms.length > 0 && (
+        <section className="mb-12">
+          <h2 className="text-xl font-bold text-text-primary mb-6">
+            Spiele für Pause und Teamabend
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {gamePrograms.map(program => (
+              <ProgramCard key={program.slug} program={program} />
+            ))}
+          </div>
+        </section>
+      )}
+
       {filtered.length === 0 && (
         <p className="text-center text-text-muted py-12">
           Keine Programme mit dem Tag &ldquo;{activeTag}&rdquo; gefunden.
@@ -108,7 +123,7 @@ function ProgramCard({ program }: { program: Program }) {
           <img src={`${base}${program.screenshot.replace(/^\//, '')}`} alt={program.name} className="w-full h-full object-cover" />
         ) : (
           <span className="text-sm font-medium text-text-muted opacity-40 uppercase tracking-wider">
-            {program.category === 'webapp' ? 'Web-App' : 'Desktop'}
+            {program.category === 'game' ? 'Spiel' : program.category === 'webapp' ? 'Web-App' : 'Desktop'}
           </span>
         )}
       </div>

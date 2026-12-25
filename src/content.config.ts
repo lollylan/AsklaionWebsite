@@ -6,7 +6,7 @@ const forge = defineCollection({
   schema: z.object({
     name: z.string(),
     slug: z.string(),
-    category: z.enum(['install', 'webapp']),
+    category: z.enum(['install', 'webapp', 'game']),
     tags: z.array(z.string()),
     anforderung: z.enum(['GERING', 'MITTEL', 'HOCH', 'WEBAPP']),
     description: z.string(),
