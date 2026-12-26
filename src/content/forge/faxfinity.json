@@ -4,11 +4,11 @@
   "category": "install",
   "tags": ["KI", "Fax"],
   "anforderung": "MITTEL",
-  "description": "FaxFinity überwacht einen Ordner mit eingehenden Faxen und benennt die PDF-Dateien automatisch anhand ihres Inhalts um – mithilfe lokaler Visionmodelle wie llama3.2-vision über Ollama. So sehen MFAs und Ärzte auf einen Blick, was sich in einem Fax befindet, ohne es erst öffnen zu müssen. Die umbenannten Faxe werden in einen Unterordner verschoben, aus dem das PVS sie importieren kann. Das Programm benennt die Faxe ausschließlich um – das eigentliche Lesen und Verarbeiten muss weiterhin ein Mensch übernehmen. Läuft komplett lokal, keine Daten verlassen die Praxis. Mit einer dedizierten Grafikkarte geht die Verarbeitung sehr schnell, aber auch mit einer normalen CPU und ausreichend RAM funktioniert es – die Verarbeitung dauert dann etwas länger, was bei Faxen aber nicht zeitkritisch ist. Ollama muss installiert sein.",
+  "description": "FaxFinity überwacht einen Ordner mit eingehenden Faxen und benennt die PDF-Dateien automatisch anhand ihres Inhalts um: Eine Texterkennung liest das Fax, ein lokales Sprachmodell (qwen3:8b über Ollama) bestimmt Kategorie, Absender und Patient. Aus „FAX2026_07_25_093424.pdf“ wird so „Rezeptanforderung_Stadtapotheke_Mustermann-Erika_2026-07-25.pdf“. MFAs und Ärzte sehen auf einen Blick, was in einem Fax steckt, ohne es erst öffnen zu müssen. Die umbenannten Faxe landen in einem eigenen Ordner, aus dem das PVS sie importieren kann. Vorher legt FaxFinity eine unveränderte Kopie im Archiv ab, gelöscht wird nie etwas. Das Programm benennt die Faxe ausschließlich um – das eigentliche Lesen und Verarbeiten muss weiterhin ein Mensch übernehmen. Läuft komplett lokal, keine Patientendaten verlassen die Praxis. Mit einer dedizierten Grafikkarte geht die Verarbeitung sehr schnell, aber auch mit einer normalen CPU und ausreichend RAM funktioniert es – die Verarbeitung dauert dann etwas länger, was bei Faxen aber nicht zeitkritisch ist. Für Windows gibt es eine fertige Fassung zum Entpacken und Starten. Zusätzlich muss nur Ollama installiert sein, das Sprachmodell (rund 5 GB) lädt FaxFinity beim ersten Start selbst herunter.",
   "github_url": "https://github.com/lollylan/FaxFinity",
   "release_url": "https://github.com/lollylan/FaxFinity/releases/latest",
   "demo_url": "",
-  "video_url": "https://www.youtube.com/embed/wzT2LQfQG3s",
+  "video_url": "https://www.youtube.com/embed/xiSlhzE9A9w",
   "academy_course_slug": null,
   "screenshot": "/images/faxfinity.png"
 }
