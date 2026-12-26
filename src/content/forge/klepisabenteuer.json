@@ -1,0 +1,14 @@
+{
+  "name": "Klepis Abenteuer",
+  "slug": "klepisabenteuer",
+  "category": "game",
+  "tags": ["Spiel", "Jump and Run"],
+  "anforderung": "WEBAPP",
+  "description": "Klepis Abenteuer ist ein 3D-Hüpfspiel in der Hausarztpraxis: Das Team ist nach einem langen Tag völlig fertig und überlässt Klepi den Rest der Aufgabenliste. In 13 Räumen vom Wartezimmer bis zum Aktenkeller sammelt er Zeitschriften ein, sortiert Röhrchen, kühlt Impfstoffe und stellt sich zum Schluss bei der Abrechnung dem Fehlerteufel. Es gibt fünf Schwierigkeitsstufen mit jeweils eigenen Räumen, kurze Filme, eine Bestenliste und einen Level-Editor für eigene Räume. Am Desktop geht es auch zu zweit an einem Bildschirm, gemeinsam oder im Duell. Gesteuert wird mit Tastatur, Gamepad oder Touch, auf dem Handy am besten im Querformat. Ohne Installation, ohne Anmeldung und ohne Cookies.",
+  "github_url": "https://github.com/lollylan/KlepiGame",
+  "demo_url": "https://lollylan.github.io/KlepiGame/",
+  "demo_label": "Im Browser spielen",
+  "video_url": "https://www.youtube.com/embed/teiAgUWbktc",
+  "academy_course_slug": null,
+  "screenshot": "/images/klepisabenteuer.webp"
+}
