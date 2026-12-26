@@ -24,7 +24,7 @@ const BADGE_COLORS: Record<string, string> = {
   WEBAPP: 'bg-badge-webapp/20 text-badge-webapp',
 };
 
-const ALL_TAGS = ['Alle', 'KI', 'Planung', 'Kommunikation', 'Spiel', 'Fitness', 'Organisation', 'Transkription', 'Fax', 'Hausbesuche', 'Personalplanung', 'Impfplanung', 'Bingo', 'Tower Defense', 'Volleyball', 'Jump and Run', 'Mikrobewegung'];
+const ALL_TAGS = ['Alle', 'KI', 'Planung', 'Kommunikation', 'Spiel', 'Fitness', 'Organisation', 'Transkription', 'Fax', 'Hausbesuche', 'Personalplanung', 'Impfplanung', 'Bingo', 'Tower Defense', 'Volleyball', 'Jump and Run', 'Rennspiel', 'Mikrobewegung'];
 
 export default function ForgeGrid({ programs }: Props) {
   const [activeTag, setActiveTag] = useState('Alle');

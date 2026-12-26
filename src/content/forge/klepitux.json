@@ -1,0 +1,16 @@
+{
+  "name": "Klepi Tux",
+  "slug": "klepitux",
+  "category": "game",
+  "tags": ["Spiel", "Rennspiel"],
+  "anforderung": "WEBAPP",
+  "description": "Klepi Tux ist eine Rutschpartie durch die Riesen-Praxis nach dem Klassiker Tux Racer: Klepi saust auf dem Bauch den Hang hinunter, weicht Blutröhrchen, Infusionsständern und Tablettendosen aus und sammelt unterwegs Akkus ein. Liegenpapier fährt sich normal, frisch gewischter Boden ist schnell und rutschig, die Fußmatte bremst. Es gibt 20 Abfahrten in fünf Pokalen, vom Azubi-Pokal bis zum Quartals-Pokal. Für Bronze, Silber oder Gold müssen Zeit und Akkus beide reichen, und Bronze schaltet die nächste Abfahrt frei. Gesteuert wird mit Tastatur, Gamepad oder Touch. Ohne Installation, ohne Anmeldung und ohne Cookies.",
+  "github_url": "https://github.com/lollylan/KlepiTux",
+  "demo_url": "https://lollylan.github.io/KlepiTux/",
+  "demo_label": "Im Browser spielen",
+  "video_url": "https://www.youtube.com/embed/XxgrFw4VLYs",
+  "academy_course_slug": null,
+  "screenshot": "/images/klepitux.webp",
+  "license": "GPLv2",
+  "license_url": "https://github.com/lollylan/KlepiTux/blob/main/LICENSE"
+}

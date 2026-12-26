@@ -19,6 +19,8 @@ const forge = defineCollection({
     tutorial_video_label: z.string().default(''),
     academy_course_slug: z.string().nullable().default(null),
     screenshot: z.string().default(''),
+    license: z.string().default('MIT'),
+    license_url: z.string().default(''),
     notice: z.string().default(''),
     notice_link: z.string().default(''),
     notice_link_label: z.string().default(''),

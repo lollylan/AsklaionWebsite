@@ -172,15 +172,15 @@ const BADGE_COLORS: Record<string, string> = {
     <div class="bg-dark-card border border-dark-border rounded-xl p-6">
       <h3 class="font-bold text-text-primary mb-3">Lizenz & Haftungsausschluss</h3>
       <p class="text-sm text-text-secondary mb-3">
-        Dieses Programm steht unter der <strong class="text-text-primary">MIT-Lizenz</strong> (Copyright 2026 Dr. Florian Rasche) und ist frei verfügbar.
+        Dieses Programm steht unter der <strong class="text-text-primary">{program.license}-Lizenz</strong>{program.license === 'MIT' && ' (Copyright 2026 Dr. Florian Rasche)'} und ist frei verfügbar.
       </p>
       <p class="text-xs text-text-muted leading-relaxed mb-2">
         Diese Software ist <strong>kein Medizinprodukt</strong> im Sinne der Verordnung (EU) 2017/745 (MDR) oder des Medizinprodukterecht-Durchführungsgesetzes (MPDG). Sie dient ausschließlich organisatorischen und administrativen Zwecken und ist nicht zur Diagnose, Prävention, Überwachung, Vorhersage, Prognose, Behandlung oder Linderung von Krankheiten bestimmt.
       </p>
       <p class="text-xs text-text-muted leading-relaxed">
-        Es wird keinerlei Haftung übernommen. Jeder Nutzer ist für die eigene Anwendung selbst verantwortlich. Dies ergibt sich auch aus den Bedingungen der MIT-Lizenz, unter der die Software bereitgestellt wird.
+        Es wird keinerlei Haftung übernommen. Jeder Nutzer ist für die eigene Anwendung selbst verantwortlich. Dies ergibt sich auch aus den Bedingungen der {program.license}-Lizenz, unter der die Software bereitgestellt wird.
       </p>
-      <a href={`${base}lizenz`} class="inline-block mt-3 text-xs text-forge-accent hover:text-forge-accent-light transition-colors">Vollständige Lizenz & Haftungsausschluss &rarr;</a>
+      <a href={program.license_url || `${base}lizenz`} class="inline-block mt-3 text-xs text-forge-accent hover:text-forge-accent-light transition-colors">Vollständige Lizenz & Haftungsausschluss &rarr;</a>
     </div>
   </div>
 </BaseLayout>
