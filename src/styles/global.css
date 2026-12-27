@@ -197,3 +197,37 @@
 .glow-teal {
   box-shadow: 0 0 20px var(--color-forge-glow), 0 0 40px var(--color-forge-glow);
 }
+
+/* Bilder und Medien in Lektionen (Bild.astro) */
+.lektionsbild {
+  margin: 1.75rem 0;
+}
+.lektionsbild a {
+  display: block;
+  cursor: zoom-in;
+}
+.lektionsbild a:focus-visible {
+  outline: 2px solid var(--color-academy-accent);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+.lektionsbild img,
+.lektionsbild video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-dark-border);
+  border-radius: 0.5rem;
+}
+.lektionsbild audio {
+  display: block;
+  width: 100%;
+}
+.lektionsbild figcaption,
+.lektionsbild figcaption p {
+  margin-top: 0.6rem;
+  max-width: 70ch;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}

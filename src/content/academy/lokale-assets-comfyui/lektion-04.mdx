@@ -1,0 +1,94 @@
+---
+title: "Deinen KI-Agenten anschließen"
+course: "lokale-assets-comfyui"
+lesson_number: 4
+description: "Einmal verbinden, danach genügt ein Satz: Der Agent bedient ComfyUI für dich."
+video_url: ""
+---
+import Bild from '../../../components/Bild.astro';
+
+# Deinen KI-Agenten anschließen
+
+Du weißt jetzt, wie es von Hand geht. Ab hier darfst du es vergessen. ComfyUI lässt sich nämlich nicht nur anklicken, sondern auch von anderen Programmen steuern. Und genau das kann ein KI-Agent.
+
+## Was sich dadurch ändert
+
+| Von Hand | Mit Agent |
+|---|---|
+| Template suchen | „Ich brauche ein Titelbild.“ |
+| Modelle herunterladen | Der Agent merkt, was fehlt, und fragt dich |
+| Prompt auf Englisch schreiben | Du beschreibst auf Deutsch, was du willst |
+| Zwanzigmal auf Run klicken | Der Agent startet alle Varianten |
+| Bilder einzeln durchsehen | Der Agent sortiert vor, du entscheidest |
+
+> **Wichtig:** Du brauchst einen **Agenten**, keinen Chat im Browser. Er muss auf deinem Rechner Befehle ausführen dürfen. Das können zum Beispiel Claude Code oder Codex. Und die Grafikkarte aus Lektion 1 brauchst du weiterhin: Der Agent bedient ComfyUI nur, gerechnet wird bei dir.
+
+## Weg 1: Einfach sagen
+
+ComfyUI ist auf deinem Rechner unter einer eigenen Adresse erreichbar. Bei Comfy Desktop ist das normalerweise `http://127.0.0.1:8000`, bei anderen Installationsarten oft `http://127.0.0.1:8188`. Diese Adresse funktioniert nur auf deinem eigenen Rechner.
+
+Starte ComfyUI, öffne deinen Agenten und schreibe:
+
+```
+Auf meinem Rechner läuft ComfyUI, vermutlich unter http://127.0.0.1:8000.
+Prüfe, ob du es erreichst, welche Grafikkarte ich habe und welche Modelle
+installiert sind. Erzeuge dann zum Test ein Bild von einem Kaktus im
+Wartezimmer und zeig es mir. Bevor du etwas herunterlädst, frag mich und
+nenne die Größe.
+```
+
+Den Rest findet er selbst heraus. So entstehen auch die Filme von Asklaion.
+
+## Weg 2: Die eingebaute Anbindung
+
+ComfyUI bringt inzwischen eine offizielle Verbindung für Agenten mit. Sie heißt **Comfy MCP**. MCP ist eine Art genormter Stecker zwischen KI-Agenten und Programmen. Klicke in der linken Leiste auf das Steckersymbol **Connect your AI agent**:
+
+<Bild src="academy/comfyui/agent.webp" alt="Bereich Connect your AI agent in ComfyUI mit Befehlen für Claude Code, Claude Desktop und Cursor" width={1200} height={1000}>
+Hier stehen die fertigen Befehle, passend zu deiner Installation. Kopieren genügt.
+</Bild>
+
+Du musst die Befehle nicht selbst eintippen. Kopiere sie und gib sie deinem Agenten:
+
+```
+Richte bitte Comfy MCP für mich ein. Das sind die Befehle aus ComfyUI:
+
+pip install comfy-mcp "comfy-cli>=1.14.0"
+claude mcp add comfy-mcp -e 'COMFY_LOCAL_URL=http://127.0.0.1:8000' -- comfy-mcp
+
+Falls Python fehlt, sag mir Bescheid und installiere es nach meinem Okay.
+```
+
+Der zweite Befehl gilt für Claude Code. Starte den Agenten danach neu, damit er die Verbindung kennt.
+
+**Welcher Weg ist besser?** Fang mit dem ersten an, er braucht keine Einrichtung. Der zweite lohnt sich, wenn du ComfyUI regelmäßig nutzt.
+
+> **Hinweis:** Oben rechts in ComfyUI gibt es außerdem einen Knopf „Agent“. Das ist ein eigener, kostenpflichtiger Dienst von Comfy. Für diesen Kurs brauchst du ihn nicht.
+
+## Sprache nachrüsten
+
+Jetzt löst sich auch das Problem aus der letzten Lektion:
+
+```
+Ich möchte deutsche Sprachaufnahmen lokal erzeugen, ohne Online-Dienst.
+Richte dafür Qwen3-TTS in einem eigenen Ordner ein. Nenne mir vorher die
+Downloadgröße. Sprich danach zum Test diesen Satz in drei verschiedenen
+Stimmen: „Willkommen in unserer Praxis.“
+```
+
+## Was der Agent sieht
+
+Bilder, Videos und Musik entstehen auf deinem Rechner. Der Agent selbst arbeitet aber meist in der Cloud. Deine Anweisungen gehen also an den Anbieter, und auch jedes Bild, das er sich zur Kontrolle ansieht.
+
+> **Achtung:** „Lokal erzeugt“ heißt deshalb nicht automatisch „nichts verlässt den Rechner“. Keine Patientenfotos, keine Namen, keine Befunde, auch nicht als Vorlage.
+
+> **Sicherheitshinweis:** ComfyUI fragt nicht nach einem Passwort. Lass die Adresse deshalb bei `127.0.0.1` und gib ComfyUI nicht im Praxisnetz oder Internet frei.
+
+## Was du gelernt hast
+
+- ComfyUI lässt sich von einem KI-Agenten bedienen
+- Ein Satz mit der Adresse reicht für den Anfang
+- Gerechnet wird bei dir, mitlesen kann der Anbieter des Agenten trotzdem
+
+## Nächste Lektion
+
+Ein Kaktus im Wartezimmer ist nett. Jetzt drehen wir einen ganzen Film.

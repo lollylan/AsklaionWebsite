@@ -1,0 +1,155 @@
+---
+title: "Regie führen: vom Ziel zum fertigen Film"
+course: "lokale-assets-comfyui"
+lesson_number: 5
+description: "Drehbuch, Referenzbilder, Clips, Ton, Schnitt: der ganze Ablauf am Beispiel eines echten Asklaion-Films."
+video_url: ""
+---
+import Bild from '../../../components/Bild.astro';
+
+# Regie führen: vom Ziel zum fertigen Film
+
+Ein Regisseur hält nicht selbst die Kamera. Er weiß, was er erzählen will, schaut sich Ergebnisse an und sagt, was anders werden soll. Genau das ist jetzt deine Aufgabe.
+
+Als Beispiel dient der Film zum **ZNS**, unserem Nachrichtensystem für Praxen. Bilder, Bewegung, Stimme und Musik sind auf einem einzigen Rechner entstanden, gesteuert von einem KI-Agenten:
+
+<div class="my-6 aspect-video rounded-lg overflow-hidden bg-dark-card">
+  <iframe
+    src="https://www.youtube.com/embed/Oy1FLe8dueE"
+    title="Film zum Zentralen Nachrichtensystem ZNS"
+    class="w-full h-full"
+    loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>
+
+## Der Ablauf im Überblick
+
+1. **Ziel** festlegen: Was soll der Film erreichen, wie lang ist er, wo läuft er?
+2. **Drehbuch** schreiben lassen und freigeben
+3. **Referenzbilder** erzeugen und auswählen
+4. **Clips** aus den ausgewählten Bildern rechnen
+5. **Stimme und Musik** erzeugen
+6. **Schnitt** und Kontrolle
+
+Die Reihenfolge ist kein Zufall. Text ändern kostet nichts, ein Bild kostet Sekunden, ein Clip Minuten. Je früher du etwas korrigierst, desto billiger ist es.
+
+## 1. Das Ziel nennen
+
+Ein guter Auftrag nennt Zweck, Publikum, Länge, Format und Stil. Und er sagt, wo der Agent anhalten soll:
+
+```
+Ich möchte einen kurzen Film über mein Programm. Du findest es in diesem
+Ordner, schau es dir zuerst an.
+
+Ziel: Praxisteams sollen verstehen, wozu es gut ist, und es ausprobieren.
+Länge: etwa 60 Sekunden, Querformat für YouTube.
+Stil: 3D-Animationsfilm, warm und humorvoll, spielt in einer Hausarztpraxis.
+
+Arbeite nur mit lokalen Modellen über mein ComfyUI:
+- erst Referenzbilder mit Krea 2
+- daraus Clips mit einem Image-to-Video-Modell wie Wan 2.2
+- Musik mit ACE Music, Sprecher mit Qwen3-TTS
+
+Halte nach dem Drehbuch und nach den Bildern an und warte auf mein Okay.
+Stell mir vorher alle Fragen, die du noch hast.
+```
+
+Der letzte Satz ist der wichtigste. Mit guten Rückfragen am Anfang sparst du dir am Ende ganze Nachtschichten der Grafikkarte.
+
+## 2. Das Drehbuch freigeben
+
+Lass dir eine Tabelle geben: Szene, Dauer, was man sieht, was man hört. Lies den Sprechertext **laut**. Was sich holprig liest, klingt auch holprig.
+
+So klingt eine typische Rückmeldung:
+
+```
+Szene 3 und 4 sagen dasselbe, mach daraus eine. Der Sprecher klingt nach
+Werbung, das soll klingen, als würde es eine Kollegin erzählen. Am Schluss
+fehlt der Hinweis, dass das Programm kostenlos ist.
+```
+
+## 3. Referenzbilder auswählen
+
+Jetzt erzeugt der Agent zu jeder Szene ein Standbild, am besten gleich mehrere Varianten. Diese Bilder legen fest, wie der Film aussieht: Figuren, Räume, Licht.
+
+<Bild src="academy/comfyui/referenzbilder.webp" alt="Sechs Standbilder aus dem ZNS-Film: Arzt und Patient, Empfang, Alarm am Bildschirm, EKG, Praxisnetz und der Roboter Klepi" width={1696} height={638}>
+Sechs Referenzbilder aus dem ZNS-Film. Arzt, MFA und Patient tauchen in mehreren Szenen auf und bleiben erkennbar.
+</Bild>
+
+Damit eine Figur in jeder Szene gleich aussieht, muss ihre Beschreibung jedes Mal **wortgleich** sein: Haare, Kleidung mit Farbe, ein auffälliges Merkmal. Sag deinem Agenten, er soll solche Beschreibungen einmal festlegen und immer wiederverwenden.
+
+Nicht jede Szene sitzt sofort. Diese hier brauchte viele Anläufe:
+
+<Bild src="academy/comfyui/varianten.webp" alt="Vier Varianten derselben Flurszene mit Arzt und zwei MFA, mit unterschiedlichen Fehlern" width={1688} height={952}>
+Viermal dieselbe Szene: Bei einem Notfall lacht niemand (oben links), eine Person ist doppelt (oben rechts), die junge MFA wirkt eher begeistert als besorgt (unten links). Unten rechts die Fassung, die es in den Film geschafft hat.
+</Bild>
+
+Hier ist dein Blick gefragt. Dem Agenten fällt vielleicht auf, dass eine Hand sechs Finger hat. Dass eine MFA im Notfall nicht strahlt, weißt du besser. Sag es konkret:
+
+```
+Szene 7: Alle sollen besorgt und konzentriert schauen, niemand lacht. Genau
+drei Personen. Mach vier neue Varianten. Die anderen Szenen passen.
+```
+
+## 4. Clips rechnen lassen
+
+Erst wenn die Bilder stimmen, werden daraus Clips. Das ist der längste Teil: Bei drei Minuten pro Clip und zwölf Szenen ist eine RTX 4090 gut eine halbe Stunde beschäftigt, ohne Wiederholungen. Du musst nicht danebensitzen.
+
+Danach schaust du alles an und achtest auf:
+
+- Gegenstände, die plötzlich auftauchen oder verschwinden
+- Gesichter und Hände, die sich verformen
+- erfundene Schrift auf Schildern und Bildschirmen
+- Schnitte oder Kameraschwenks, die du nicht wolltest
+
+Nur die misslungenen Clips werden neu gerechnet.
+
+> **Tipp:** Zeigst du ein Programm, nimm echte Bildschirmaufnahmen und lass die KI nur die Szenen drumherum erzeugen. Videomodelle erfinden sonst Oberflächen, die es nicht gibt. Verwende dabei nur ausgedachte Patientennamen.
+
+## 5. Stimme und Musik
+
+Die Stimme kommt vor dem endgültigen Schnitt, denn sie gibt die Länge der Szenen vor. Lass jeden Abschnitt mehrfach sprechen und wähle aus. Bei Abkürzungen wie EKG kippen deutsche Stimmen gern ins Englische, da lohnt sich genaues Hinhören.
+
+Bei der Musik lässt du dir drei oder vier Richtungen geben und entscheidest nach Gehör.
+
+> **Wichtig:** Viele Agenten können Bilder ansehen, aber nichts hören. Sie messen Lautstärke und Länge, ob es gut klingt, merken sie nicht. Den Ton musst du selbst abnehmen.
+
+## 6. Schnitt und letzte Kontrolle
+
+Auch das Zusammensetzen übernimmt der Agent: Clips schneiden, Sprecher und Musik mischen, Untertitel einblenden, Schlussbild mit Adresse. Üblicherweise richtet er sich dafür das kostenlose Programm FFmpeg ein.
+
+Schau den fertigen Film einmal ganz an, ohne zu unterbrechen, und schreib dir die Stellen mit Zeitangabe auf:
+
+```
+0:12 Musik ist zu laut, man versteht den Sprecher schlecht.
+0:31 Der Clip ist zu lang, eine Sekunde kürzer.
+0:48 Untertitel hat einen Tippfehler: „Prxais“.
+Alles andere bleibt genau so.
+```
+
+Zwei, drei solcher Runden sind normal.
+
+## Beim zweiten Film geht es schneller
+
+Wenn dir ein Film gefällt, lass den Agenten festhalten, wie er entstanden ist:
+
+```
+Schreib eine Anleitung für dich selbst, mit der du beim nächsten Mal genauso
+vorgehst: Ablauf, Modelle, Figurenbeschreibungen, Stimme und alles, was ich
+korrigiert habe.
+```
+
+Manche Agenten nennen das einen **Skill**. So behält auch unser Roboter Klepi von Film zu Film dieselbe Stimme und dasselbe Aussehen.
+
+> **Aufgabe:** Fang klein an. Drei Szenen, 15 Sekunden, keine Sprache, nur Musik. Damit lernst du den ganzen Ablauf an einem Nachmittag kennen.
+
+## Was du gelernt hast
+
+- Du gibst Ziel, Länge und Stil vor, der Agent erledigt die Handarbeit
+- Erst Text, dann Bilder, dann Clips: früh korrigieren ist billig
+- Freigaben fest einplanen, vor allem nach Drehbuch und Bildern
+- Geschmack, Fachwissen und Gehör bleiben deine Aufgabe
+
+Dasselbe Vorgehen funktioniert auch ohne Film: für die Grafiken eines Spiels, die Bilder einer Website oder die Hintergrundmusik deiner nächsten App.

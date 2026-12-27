@@ -1,0 +1,94 @@
+---
+title: "Dein erstes Bild"
+course: "lokale-assets-comfyui"
+lesson_number: 2
+description: "Vorlage öffnen, Modell laden, Prompt schreiben, starten – am Beispiel von Krea 2."
+video_url: ""
+---
+import Bild from '../../../components/Bild.astro';
+
+# Dein erstes Bild
+
+In ComfyUI besteht jeder Ablauf aus Kästchen, die mit Linien verbunden sind. So ein Ablauf heißt **Workflow**. Die gute Nachricht: Du musst keinen selbst bauen. ComfyUI bringt hunderte fertige Vorlagen mit, die **Templates**.
+
+Der Weg ist immer derselbe:
+
+1. Template öffnen
+2. Modell herunterladen (nur beim ersten Mal)
+3. Prompt eingeben
+4. Auf **Run** klicken
+
+## Schritt 1: Template öffnen
+
+Klicke in der linken Leiste auf **Templates**. Links wählst du, was du erzeugen möchtest: Image, Video, Music. Oben kannst du suchen.
+
+<Bild src="academy/comfyui/templates.webp" alt="Die Template-Übersicht von ComfyUI mit Kategorien links und Vorschaubildern rechts" width={1800} height={1075}>
+Die Übersicht der Templates. Links die Kategorien, oben rechts Suche und Filter.
+</Bild>
+
+Für unser Bild nehmen wir **Krea 2**. Gib oben `krea` ein und klicke auf **Krea-2: Text to Image**.
+
+> **Wichtig:** Nicht jedes Template läuft auf deinem Rechner. Manche schicken deine Eingaben an kostenpflichtige Online-Dienste. Stell den Filter oben auf **ComfyUI**, dann siehst du nur Vorlagen, die lokal laufen. Templates mit dem Etikett „API“ sind immer online.
+
+## Schritt 2: Modell herunterladen
+
+Fehlt dir ein Modell, zeigt ComfyUI vor dem Öffnen eine Liste. Hier das Beispiel eines Videomodells:
+
+<Bild src="academy/comfyui/modelle.webp" alt="Dialog mit der Liste der benötigten Modelle, vorhandene mit grünem Haken, fehlende mit Download-Symbol" width={1800} height={1075}>
+Grüner Haken: schon da. Pfeil: fehlt noch. Oben rechts steht, wie groß alles zusammen ist.
+</Bild>
+
+Klicke auf **Download assets & open** und warte. Bei Krea 2 sind es rund 19 GB, je nach Leitung also Minuten bis Stunden. Danach liegt das Modell auf deiner Festplatte und du brauchst diesen Schritt nie wieder.
+
+## Schritt 3: Prompt eingeben
+
+Jetzt öffnet sich der Workflow. Diese Stellen sind wichtig, den Rest kannst du ignorieren:
+
+<Bild src="academy/comfyui/krea.webp" alt="Der Krea-2-Workflow mit nummerierten Markierungen: Prompt, Bildformat, Seed, Run-Knopf und fertiges Bild" width={1800} height={1075}>
+1 Prompt, 2 Bildformat, 3 Seed, 4 Start, 5 Ergebnis. Eine alte Dame mit rotem Hut und Kaktus, vollständig auf dem eigenen Rechner entstanden.
+</Bild>
+
+1. **Prompt:** Hier beschreibst du dein Bild.
+2. **Bildformat:** zum Beispiel 16:9 für quer oder 9:16 fürs Handy.
+3. **Seed:** eine Zufallszahl. Gleicher Prompt mit anderem Seed ergibt ein anderes Bild.
+4. **Run:** startet die Berechnung.
+5. **Ergebnis:** Hier erscheint das fertige Bild.
+
+Das war unser Prompt:
+
+```
+High-end 3D animated feature film still. An elderly lady with a bright red
+hat sits in the cozy waiting room of a small doctor's office and proudly holds
+a small potted cactus on her lap. Behind her a window with warm morning light,
+two empty wooden chairs, a green plant. Medium shot, friendly mood, rich
+cinematic lighting. No text, no logos.
+```
+
+Ein guter Bildprompt nennt der Reihe nach: **Stil, Figur, Handlung, Ort, Bildausschnitt, Licht.** Englisch funktioniert bei den meisten Modellen am zuverlässigsten. Du kannst dir den Prompt von jeder Chat-KI übersetzen lassen.
+
+> **Tipp:** Der Schalter **prompt_enhance** lässt eine kleine KI deinen Prompt ausschmücken. Das hilft bei kurzen Prompts. Hast du alles selbst genau beschrieben, schalte ihn aus wie im Bild oben.
+
+## Schritt 4: Run
+
+Klicke auf **Run**. Beim ersten Mal muss das Modell in die Grafikkarte geladen werden, das dauert länger. Danach geht es schnell: Auf einer RTX 4090 braucht ein Bild rund acht Sekunden.
+
+Gefällt dir das Bild, speicherst du es per Rechtsklick. Außerdem legt ComfyUI jedes Ergebnis in seinem Ordner `output` ab.
+
+## Wenn das Bild nicht passt
+
+- **Fast gut:** Noch einmal auf Run. Mit neuem Seed kommt eine andere Variante.
+- **Etwas fehlt oder stört:** Prompt genauer machen. Schreibe, was zu sehen sein soll, statt nur, was nicht.
+- **Schrift im Bild ist falsch:** Kurze Wörter klappen oft, ganze Sätze selten. Text setzt du besser hinterher selbst ein.
+- **Fehlermeldung wegen Speicher:** Kleineres Format wählen oder ein Template mit „Int8“ im Namen, das ist eine sparsamere Fassung.
+
+> **Aufgabe:** Erzeuge ein Bild für eines deiner Programme. Mach mindestens vier Varianten und ändere dabei immer nur eine Sache.
+
+## Was du gelernt hast
+
+- Templates sind fertige Abläufe, du musst nichts selbst verkabeln
+- Template, Modell, Prompt, Run: Mehr Schritte sind es nicht
+- Mehrere Versuche sind normal und kosten nur Zeit
+
+## Nächste Lektion
+
+Aus dem Bild wird ein Film. Und du wirst merken: Du kennst den Ablauf schon.

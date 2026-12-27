@@ -1,0 +1,104 @@
+---
+title: "Video, Musik und Sprache"
+course: "lokale-assets-comfyui"
+lesson_number: 3
+description: "Dieselben vier Schritte, anderes Template: So entstehen Clips und Musik. Und warum Sprache eine Ausnahme ist."
+video_url: ""
+---
+import Bild from '../../../components/Bild.astro';
+
+# Video, Musik und Sprache
+
+Für Videos und Musik musst du nichts Neues lernen. Du wählst nur ein anderes Template:
+
+| Du möchtest | Kategorie | Beispiele | Du gibst ein |
+|---|---|---|---|
+| ein Bild | Image | Krea 2, Qwen Image | Text |
+| ein Video | Video | Wan 2.2, MiniMax H3, LTX | Bild und Text |
+| Musik | Music & SFX | ACE Music, ACE-Step | Text, auf Wunsch Liedtext |
+
+Danach wieder: Modell laden, Prompt eingeben, **Run**.
+
+## Video: erst das Bild, dann die Bewegung
+
+Es gibt zwei Arten von Videovorlagen. **Text to Video** erfindet alles aus deinem Text. **Image to Video** beginnt mit einem Bild, das du vorgibst.
+
+Nimm fast immer **Image to Video**. Ein Bild ist in Sekunden berechnet, ein Clip braucht Minuten. Also suchst du erst in Ruhe das richtige Bild aus und lässt nur dieses in Bewegung setzen.
+
+Die Schritte im Template:
+
+1. Unter **Load Image** dein Bild auswählen
+2. Im Prompt beschreiben, **was sich bewegt**
+3. Die Länge einstellen, üblich sind etwa fünf Sekunden
+4. Falls vorhanden, den Schnellmodus einschalten, hier **turbo_mode**
+5. **Run**
+
+<Bild src="academy/comfyui/video.webp" alt="Workflow für Bild zu Video: links das Startbild, in der Mitte der Prompt, rechts der fertige Clip" width={1800} height={880}>
+Links das Startbild aus Lektion 2, in der Mitte der Prompt, rechts der fertige Clip.
+</Bild>
+
+Beim Bild hast du das Aussehen beschrieben. Das kennt das Modell jetzt schon. Beschreibe also nur noch Bewegung, Kamera und Geräusche:
+
+```
+The elderly lady looks down at the cactus, smiles and gently pats the pot with
+one hand, then looks up again. The curtain moves slightly. One single
+continuous shot, the camera is locked off and never moves. Sound: quiet room,
+birds outside. No music, nobody speaks.
+```
+
+<figure class="lektionsbild">
+  <video src="/images/academy/comfyui/beispiel.mp4" poster="/images/academy/comfyui/beispiel.webp" width="1280" height="730" controls playsinline preload="none"></video>
+  <figcaption>Das Ergebnis: fünf Sekunden, gerechnet mit MiniMax H3 auf einer RTX 4090.</figcaption>
+</figure>
+
+**Gut zu wissen:**
+
+- **Eine Handlung pro Clip.** Wer in fünf Sekunden aufsteht, winkt und zur Tür läuft, verformt sich.
+- **Längere Filme bestehen aus vielen kurzen Clips**, die hinterher geschnitten werden. Das ist im Kino nicht anders.
+- **Rechne mit Wartezeit.** Fünf Sekunden Film brauchen auf einer RTX 4090 rund drei Minuten.
+- **Manche Modelle liefern Ton mit**, zum Beispiel MiniMax H3. Bei Wan 2.2 Image to Video entsteht nur das Bild.
+
+> **Hinweis:** Modelle veralten schnell. In vielen Anleitungen steht noch Wan 2.1, inzwischen gibt es Nachfolger und Alternativen. Der Ablauf bleibt gleich. Schau in den Templates unter „Popular“, was gerade viel genutzt wird.
+
+## Musik
+
+Suche nach **ACE Music** und öffne das Template. Es gibt zwei Textfelder: In **Caption** beschreibst du die Musik, in **Lyrics** den Liedtext. Bleibt der Liedtext leer, wird es ein reines Instrumentalstück.
+
+<Bild src="academy/comfyui/musik.webp" alt="Das ACE-Music-Template mit den Feldern Caption, Lyrics und Maximum duration" width={1800} height={1075}>
+Mehr Kästchen, dasselbe Prinzip. Du füllst nur den blauen Bereich „User Inputs“ aus.
+</Bild>
+
+Beschreibe Stil, Tempo, Instrumente und Verlauf:
+
+```
+Light, friendly background music for a short animated film set in a small
+doctor's office. 104 BPM, 4/4, C major, fully instrumental, no vocals, no
+choir. Instrumentation: pizzicato strings, ukulele, soft clarinet melody, light
+brushed drums. Even energy, ends on one clean final chord. Production: warm,
+clear, close.
+```
+
+<figure class="lektionsbild">
+  <audio src="/images/academy/comfyui/beispiel.mp3" controls preload="none"></audio>
+  <figcaption>Das Ergebnis dieses Prompts, unbearbeitet.</figcaption>
+</figure>
+
+Erzeuge immer mehrere Fassungen und hör sie dir an. Bei Musik sind die Unterschiede zwischen zwei Versuchen besonders groß.
+
+## Sprache: die Ausnahme
+
+Auch Stimmen gibt es als Vorlage, unter **Speech & Voice**. Stand Dezember 2026 laufen die mitgelieferten Sprachvorlagen aber alle über Online-Dienste. Sie kosten Geld, und dein Text verlässt den Rechner.
+
+Lokal geht es trotzdem, nur nicht mit einem mitgelieferten Template. Freie Sprachmodelle wie **Qwen3-TTS** sprechen Deutsch und laufen als eigenes kleines Programm neben ComfyUI. Von Hand ist das Einrichten mühsam. Mit einem KI-Agenten ist es ein Satz, dazu gleich mehr.
+
+> **Achtung:** Klone keine fremde Stimme ohne Erlaubnis und lade keine Patientenfotos als Startbild. Und bevor du etwas veröffentlichst oder in der Praxis einsetzt: Schau in die Lizenz des Modells. Manche schränken die gewerbliche Nutzung oder die Nutzung in einzelnen Ländern ein.
+
+## Was du gelernt hast
+
+- Bild, Video, Musik: Template, Modell, Prompt, Run
+- Beim Video erst das Bild auswählen, dann bewegen lassen
+- Für lokale Sprache brauchst du ein zusätzliches Programm
+
+## Nächste Lektion
+
+Für ein Bild reicht das alles. Für einen Film mit zwölf Szenen, Musik und Sprecher müsstest du aber stundenlang klicken. Das gibst du jetzt ab.

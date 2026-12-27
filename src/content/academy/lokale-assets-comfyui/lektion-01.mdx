@@ -1,0 +1,85 @@
+---
+title: "ComfyUI installieren"
+course: "lokale-assets-comfyui"
+lesson_number: 1
+description: "Was ComfyUI ist, welchen Rechner du dafür brauchst und wie du es installierst."
+video_url: ""
+---
+import Bild from '../../../components/Bild.astro';
+
+# ComfyUI installieren
+
+Dein Programm braucht ein Titelbild, dein Spiel eine Hintergrundmusik, deine Praxis-Website einen kurzen Film. Dafür gibt es Online-Dienste, die pro Bild oder im Abo abrechnen. Vieles davon kann inzwischen auch dein eigener Rechner.
+
+Das Programm dafür heißt **ComfyUI**. Es ist kostenlos, quelloffen und läuft auf deinem Computer.
+
+## So ist der Kurs aufgebaut
+
+1. Du installierst ComfyUI.
+2. Du erzeugst von Hand ein Bild.
+3. Du siehst, dass Video und Musik genauso funktionieren.
+4. Du gibst deinem KI-Agenten Zugriff auf ComfyUI.
+5. Du führst nur noch Regie.
+
+Die ersten drei Schritte musst du nicht perfekt beherrschen. Ein, zwei eigene Versuche reichen. Danach weißt du, was dein Agent im Hintergrund tut, und kannst ihm bessere Anweisungen geben.
+
+## Was ist ComfyUI?
+
+ComfyUI ist die Werkbank, nicht die KI selbst. Die eigentliche Arbeit machen **Modelle**: große Dateien, die du einmal herunterlädst. Es gibt Modelle für Bilder, für Videos und für Musik. ComfyUI lädt sie, füttert sie mit deinem Text und speichert das Ergebnis.
+
+Was lokal bedeutet:
+
+- **Keine Kosten pro Bild.** Du zahlst nur den Strom.
+- **Deine Eingaben bleiben auf dem Rechner**, solange du lokale Modelle verwendest.
+- **Beliebig viele Versuche.** Das ist wichtiger, als es klingt, denn selten ist gleich der erste gut.
+
+## Welchen Rechner brauchst du?
+
+Das ist die eine echte Hürde. Bild- und Videomodelle brauchen eine starke Grafikkarte mit viel eigenem Speicher (VRAM). Auf einem normalen Praxis-PC oder Büro-Laptop ohne solche Karte macht es keinen Spaß.
+
+Diese Richtwerte nennt ComfyUI selbst in der [Anleitung zur Agenten-Anbindung](https://github.com/Comfy-Org/comfy-mcp):
+
+| Dein Rechner | Bilder | Videos |
+|---|---|---|
+| Grafikkarte ab 24 GB VRAM | gut | gut |
+| Grafikkarte mit 8 bis 24 GB VRAM | gut, eher kleinere Modelle | langsam oder gar nicht |
+| Grafikkarte unter 8 GB VRAM | nicht empfohlen | nicht empfohlen |
+| Mac mit Apple-Chip ab 32 GB gemeinsamem Speicher | in Ordnung | nicht empfohlen |
+
+**Gemeinsamer Speicher** (Unified Memory) heißt: Prozessor und Grafikeinheit teilen sich einen großen Speicher. Dadurch passen auch große Modelle hinein. Gerechnet wird meist trotzdem langsamer als auf einer großen Grafikkarte, vor allem bei Videos.
+
+Am unkompliziertesten sind Karten von NVIDIA. AMD-Karten werden ebenfalls unterstützt.
+
+> **Tipp:** Du weißt nicht, was in deinem Rechner steckt? Frag deinen KI-Agenten: „Welche Grafikkarte habe ich, wie viel VRAM hat sie, und reicht das für ComfyUI?“
+
+Dazu kommt **Speicherplatz**. Das Programm selbst braucht rund 5 GB, die Modelle deutlich mehr: etwa 19 GB für das Bildmodell aus Lektion 2 und rund 40 GB für ein Videomodell. Mit 100 GB freiem Platz kannst du entspannt starten.
+
+## Schritt 1: Herunterladen
+
+Öffne [comfy.org/download](https://www.comfy.org/download) und klicke auf **Download Desktop**. Die Seite erkennt dein System. Über den kleinen Pfeil daneben findest du die anderen Fassungen, zum Beispiel für den Mac.
+
+<Bild src="academy/comfyui/download.webp" alt="Downloadseite von Comfy Desktop mit dem gelben Knopf Download Desktop" width={1800} height={1075}>
+Die Downloadseite. Der gelbe Knopf unten links genügt.
+</Bild>
+
+## Schritt 2: Installieren
+
+1. Starte die heruntergeladene Datei und folge den Anweisungen.
+2. Öffne danach **Comfy Desktop**. Beim ersten Start erscheint ein Einrichtungsfenster.
+3. Prüfe, ob unter **Detected** deine Grafikkarte steht.
+4. Schau bei **Location**, ob das Laufwerk genug Platz hat. Die übrigen Vorgaben kannst du lassen.
+5. Stimme den Bedingungen zu und klicke auf **Install**. Die Häkchen für Nutzungsdaten sind freiwillig.
+
+Das Programm lädt jetzt alles Nötige nach. Wenn sich ein Fenster mit einer dunklen Arbeitsfläche öffnet, bist du fertig.
+
+> **Sicherheitshinweis:** Lade ComfyUI nur von comfy.org. Und sei sparsam mit fremden Erweiterungen (Custom Nodes): Sie führen Programmcode auf deinem Rechner aus. Für diesen Kurs brauchst du keine einzige.
+
+## Was du gelernt hast
+
+- ComfyUI ist die kostenlose Werkbank, die Modelle machen die Arbeit
+- Entscheidend ist der Speicher der Grafikkarte: ab 8 GB für Bilder, ab 24 GB auch für Videos
+- Die Installation läuft wie bei jedem anderen Programm
+
+## Nächste Lektion
+
+Die Arbeitsfläche sieht auf den ersten Blick kompliziert aus. In der nächsten Lektion siehst du, dass du davon nur fünf Stellen brauchst.

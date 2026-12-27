@@ -1,0 +1,7 @@
+{
+  "title": "Bilder, Videos und Musik lokal erzeugen",
+  "slug": "lokale-assets-comfyui",
+  "description": "Mit ComfyUI entstehen Bilder, Videos und Musik auf dem eigenen Rechner. Erst machst du es einmal selbst, dann führst du nur noch Regie und dein KI-Agent erledigt den Rest.",
+  "level": "Fortgeschritten",
+  "prerequisites": ["vibecoding-anfaenger"]
+}
