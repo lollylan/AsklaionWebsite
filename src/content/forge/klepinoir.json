@@ -1,0 +1,14 @@
+{
+  "name": "Klepi Noir",
+  "slug": "klepinoir",
+  "category": "game",
+  "tags": ["Spiel", "Krimi"],
+  "anforderung": "WEBAPP",
+  "description": "Klepi Noir ist ein Krimi zum Selberspielen im verregneten Würzburg: Klepi, der kleine Anamneseroboter einer Hausarztpraxis, hört nach Dienstschluss eine alte Patientin auf den Anrufbeantworter sprechen. Am Morgen ist die Nachricht gelöscht und die Frau tot. Weil niemand einer Maschine glaubt, ermittelt er selbst: Er befragt Verdächtige, sieht sich an elf Schauplätzen um und verknüpft im Notizbuch Hinweise zu Schlüssen. Der Fall hat Prolog, fünf Kapitel und Epilog, ist vertont und dauert zwei bis drei Stunden, mit drei Speicherplätzen für Pausen. Es geht um Mord, Gewalt wird aber nicht gezeigt. Gesteuert wird mit Tastatur und Maus, Gamepad oder Touch, auf dem Handy am besten im Querformat. Ohne Installation, ohne Anmeldung und ohne Cookies.",
+  "github_url": "https://github.com/lollylan/KlepiNoir",
+  "demo_url": "https://lollylan.github.io/KlepiNoir/",
+  "demo_label": "Im Browser spielen",
+  "video_url": "https://www.youtube.com/embed/zTprWpHIoBw",
+  "academy_course_slug": null,
+  "screenshot": "/images/klepinoir.webp"
+}
