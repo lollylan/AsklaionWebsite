@@ -133,7 +133,7 @@
   --callout-flaeche: color-mix(in srgb, var(--color-badge-hoch) 9%, transparent);
 }
 .callout__figur {
-  height: 5.5rem;
+  height: 6.75rem;
   width: auto;
   max-width: none;
   margin-top: 0.625rem;
