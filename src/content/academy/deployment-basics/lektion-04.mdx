@@ -1,104 +1,129 @@
 ---
-title: "Eigene Domain und HTTPS"
+title: "Eine Infoseite veröffentlichen"
 course: "deployment-basics"
 lesson_number: 4
-description: "Warum eine eigene Domain professioneller ist, warum HTTPS Pflicht ist – und warum beides allein noch keinen Datenschutz garantiert."
+description: "Vom Projektordner zur öffentlichen Webseite mit GitHub Pages, inklusive der Prüfung, die vorher nötig ist."
 video_url: ""
 ---
 
-# Eigene Domain und HTTPS
+# Eine Infoseite veröffentlichen
 
-> **Wichtiger Hinweis:** Dieser Kurs erklärt Deployment-Grundlagen für Programme ohne Patientendaten und ohne medizinische Bewertung. Programme mit Patientendaten brauchen professionelle Sicherheits- und Datenschutzberatung. Programme, die medizinisch bewerten, können unabhängig davon Medizinprodukte sein. Mehr dazu: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
+Jetzt geht es ins Internet: eine kleine Seite mit Öffnungszeiten, Anfahrt und Team. Dafür nutzen wir **GitHub Pages**, einen Dienst, der statische Webseiten kostenlos veröffentlicht. GitHub kennst du vielleicht schon aus dem Kurs [Repositories von GitHub](/academy/github-repositories/lektion-01).
 
-Deine Praxis-Infoseite ist auf GitHub Pages erreichbar – aber die Adresse sieht so aus: `dein-username.github.io/praxis-infoseite`. Das funktioniert, wirkt aber nicht besonders professionell. In dieser Lektion lernst du, wie du eine eigene Domain einrichtest und warum HTTPS keine Option, sondern Pflicht ist.
+## Was ins Internet darf
 
-## Was ist eine Domain?
+| Geeignet | Nicht geeignet |
+|---|---|
+| Öffnungszeiten, Urlaubszeiten | Anamnesebogen, Kontaktformular |
+| Anfahrt, Parkplätze | Terminbuchung, Rezeptbestellung |
+| Team-Vorstellung mit Einwilligung | Login oder Patientenportal |
+| Allgemeine Praxis-Infos | Rechner, die medizinisch bewerten |
 
-Eine Domain ist die Adresse deiner Webseite – das, was Leute in den Browser tippen. Statt `dein-username.github.io/praxis-infoseite` könntest du haben:
+GitHub Pages ist außerdem nicht als Hosting für Onlineshops und andere Online-Geschäfte gedacht. Für die Haupt-Webseite deiner Praxis ist ein normaler Webhoster mit Vertrag zur Auftragsverarbeitung die solidere Wahl. Zum Lernen und für kleine Infoseiten ohne Eingaben passt GitHub Pages gut.
 
-- `tools.praxis-rasche.de`
-- `praxisinfo.meine-hausarztpraxis.de`
-- `info.kardiologie-wuerzburg.de`
+## Öffentlich heißt: wirklich alles
 
-Das ist professioneller, leichter zu merken und vertrauenswürdiger für Patienten.
+Dein Projekt liegt bei GitHub in einem **Repository**, einer Art Projektordner im Netz. Für GitHub Pages muss es im kostenlosen Tarif öffentlich sein. Das bedeutet:
 
-## Domain registrieren
+- Jeder kann **alle Dateien** darin lesen, nicht nur die fertige Seite.
+- Jeder kann auch **ältere Versionen** lesen. Was du später löschst, bleibt im Verlauf sichtbar.
 
-Eine Domain kostet typischerweise 5–15 EUR pro Jahr. Du bekommst sie bei einem Domain-Registrar, z.B.:
+> **Achtung:** Ist ein Passwort oder API-Schlüssel einmal öffentlich, hilft Löschen nicht mehr. Dann musst du ihn sofort beim Anbieter sperren und einen neuen erstellen.
 
-- **IONOS** (1&1) – deutscher Anbieter, einfache Verwaltung
-- **Strato** – deutscher Anbieter
-- **Netcup** – günstiger deutscher Anbieter
-- **Namecheap** – internationaler Anbieter
-
-### Tipps zur Domain-Wahl
-
-- Verwende `.de` für eine deutsche Arztpraxis
-- Halte den Namen kurz und merkbar
-- Keine Umlaute in der Domain (technisch möglich, aber fehleranfällig)
-- Wenn du schon eine Praxis-Webseite hast, nutze eine **Subdomain** (z.B. `tools.deine-praxis.de`)
-
-## Domain mit GitHub Pages verbinden
-
-Nachdem du eine Domain gekauft hast:
-
-1. **Beim Domain-Anbieter:** Erstelle einen CNAME-Eintrag, der auf `dein-username.github.io` zeigt
-2. **Bei GitHub:** Gehe zu Settings → Pages → Custom domain, trage deine Domain ein
-3. **Warten:** DNS-Änderungen brauchen manchmal bis zu 24 Stunden
-
-Sag der KI:
+Lass den Ordner deshalb **vor** dem ersten Hochladen prüfen:
 
 ```
-Ich habe die Domain tools.meine-praxis.de bei IONOS registriert
-und möchte sie mit meinem GitHub Pages Repository verbinden.
-Erkläre mir Schritt für Schritt, welche DNS-Einträge ich
-bei IONOS setzen muss und was ich bei GitHub einstellen muss.
+Ich möchte dieses Projekt in einem öffentlichen
+GitHub-Repository veröffentlichen. Prüfe vorher alle Dateien
+und den bisherigen Git-Verlauf:
+
+- Passwörter, API-Schlüssel, Zugangsdaten
+- Namen, E-Mail-Adressen, Telefonnummern
+- interne Dokumente, Testdaten, Datenbanken
+- Fotos, die nicht auf der Seite erscheinen
+- Schriften, Karten oder Skripte, die von fremden
+  Servern geladen werden
+
+Gib mir eine Liste mit Fundstellen. Lade noch nichts hoch.
 ```
 
-Die KI kennt die konkreten Schritte für deinen Anbieter.
+Schau zusätzlich selbst in den Ordner. Du erkennst eine interne Datei am Namen, die der Agent vielleicht für harmlos hält.
 
-## HTTPS: Pflicht, keine Option
+## Was ist ein Build?
 
-### Was ist HTTPS?
+Viele Projekte bestehen aus Quelldateien, die der Browser so nicht anzeigen kann. Der **Build** macht daraus die fertige Webseite, ähnlich wie du aus einem Textdokument ein PDF erzeugst. Das Ergebnis liegt meist in einem Ordner namens `dist` oder `build`.
 
-HTTPS verschlüsselt die Verbindung zwischen dem Browser des Nutzers und deiner Webseite. Du erkennst es am Schloss-Symbol in der Adressleiste und daran, dass die Adresse mit `https://` statt `http://` beginnt.
+**Veröffentlicht wird das Ergebnis, nicht der Rohentwurf.** Lädst du stattdessen die Quelldateien hoch, bleibt die Seite oft leer. Besteht dein Projekt nur aus einer `index.html` mit ein paar Bildern, brauchst du keinen Build.
 
-### Warum ist HTTPS Pflicht?
+## Schritt für Schritt
 
-- **DSGVO:** Jede Webseite, die personenbezogene Daten verarbeitet (und sei es nur eine IP-Adresse), muss verschlüsselt übertragen werden.
-- **Browser-Warnungen:** Moderne Browser markieren Seiten ohne HTTPS als "Nicht sicher". Das schreckt Patienten ab.
-- **Vertrauen:** Ein Schloss-Symbol signalisiert: Diese Seite nimmt Sicherheit ernst.
-- **Google-Ranking:** Webseiten mit HTTPS werden in Suchergebnissen bevorzugt.
+### 1. GitHub-Konto anlegen
 
-### HTTPS bei GitHub Pages
+Erstelle auf [github.com](https://github.com) ein kostenloses Konto. Der Benutzername steht später in der Adresse deiner Seite. Schalte die Zwei-Faktor-Anmeldung ein.
 
-GitHub Pages bietet HTTPS **kostenlos und automatisch** an:
+### 2. Den Agenten veröffentlichen lassen
 
-1. Gehe zu Settings → Pages
-2. Aktiviere **"Enforce HTTPS"**
-3. Fertig – deine Seite ist ab sofort nur noch über HTTPS erreichbar
+```
+Veröffentliche mein Projekt auf GitHub Pages.
 
-Bei einer eigenen Domain dauert es manchmal ein paar Minuten, bis das Zertifikat erstellt ist.
+- Repository: praxis-infoseite, öffentlich
+- Erstelle den Build, falls das Projekt einen braucht
+- Lege das fertige Ergebnis in den Branch gh-pages,
+  mit einer leeren Datei namens .nojekyll
+- Stelle GitHub Pages auf "Deploy from a branch",
+  Branch gh-pages, Ordner / (root)
+- Achte darauf, dass Bilder und Links auch unter
+  /praxis-infoseite/ funktionieren
 
-## Wichtig: HTTPS allein ist kein Datenschutz
+Zeige mir vor dem Hochladen, welche Dateien öffentlich werden,
+und warte auf mein Ja. Wenn ich mich anmelden muss,
+sag mir, was ich tun soll.
+```
 
-Viele Ärzte denken: "Meine Seite hat HTTPS, also ist sie sicher." Das ist ein gefährlicher Irrtum.
+Bei der Anmeldung öffnet sich ein Browserfenster, in dem du den Zugriff selbst bestätigst. Dein Passwort gehört nie in den Chat.
 
-**HTTPS schützt den Transport der Daten** – also den Weg vom Browser zum Server. Es schützt **nicht:**
+> **Was ist ein Branch?** Ein Branch ist eine eigene Fassung deines Projekts im selben Repository. In `main` liegt dein Quellcode, in `gh-pages` nur die fertige Seite. Die Datei `.nojekyll` sagt GitHub, dass es die Dateien unverändert ausliefern soll. Ohne sie fehlen bei manchen Projekten Design und Bilder.
 
-- Die Daten auf dem Server selbst
-- Vor unbefugtem Zugriff auf die Webseite
-- Vor fehlender Einwilligung der Patienten
-- Vor unsicherer Programmierung
+### 3. Ergebnis ansehen
 
-**Vergleich:** HTTPS ist wie ein versiegelter Briefumschlag. Er schützt den Brief auf dem Transportweg. Aber wenn der Briefkasten für jeden offen steht, hilft auch der beste Umschlag nichts.
+Nach ein paar Minuten steht deine Seite unter:
 
-**Deshalb gilt weiterhin:** Programme mit Patientendaten gehören nicht auf öffentliche Webseiten – egal ob mit oder ohne HTTPS.
+```
+https://dein-benutzername.github.io/praxis-infoseite/
+```
+
+Öffne sie am PC **und** am Handy über mobile Daten. Klick jeden Link an.
+
+### Der Weg von Hand
+
+Besteht deine Seite nur aus wenigen fertigen Dateien, geht es auch ohne Agenten:
+
+1. Auf GitHub oben rechts **„+“** → **New repository**, Name eintragen, **Public** wählen, anlegen
+2. **uploading an existing file** anklicken, Dateien hineinziehen, **Commit changes**. Die `index.html` muss ganz oben liegen, nicht in einem Unterordner.
+3. **Settings** → **Pages** → **Deploy from a branch** → Branch `main`, Ordner `/ (root)` → **Save**
+
+Im Browser gehen bis zu 100 Dateien auf einmal, jede höchstens 25 MB groß.
+
+## Wenn etwas nicht stimmt
+
+| Problem | Häufige Ursache |
+|---|---|
+| „404 Not Found“ | Seite noch nicht fertig, falscher Branch, oder `index.html` liegt im Unterordner |
+| Leere weiße Seite | Quelldateien statt Build hochgeladen, oder falscher Basispfad |
+| Design oder Bilder fehlen | Pfade passen nicht zu `/praxis-infoseite/`, oder `.nojekyll` fehlt |
+| Alte Fassung erscheint | Browser-Zwischenspeicher: mit Strg + F5 neu laden |
+
+```
+Lokal funktioniert meine Seite, auf GitHub Pages fehlen
+Design und Bilder. Öffne die veröffentlichte Adresse,
+prüfe, welche Dateien nicht geladen werden,
+und finde die Ursache.
+```
+
+> **Aufgabe:** Veröffentliche eine Testseite mit erfundenem Praxisnamen und ohne echte Angaben. Schick den Link noch nicht herum: Impressum und Datenschutzerklärung kommen in der nächsten Lektion.
 
 ## Zusammenfassung
 
-- Eine eigene Domain ist professioneller und kostet nur wenige Euro im Jahr
-- HTTPS ist **Pflicht** für jede öffentliche Webseite – GitHub Pages bietet es kostenlos an
-- HTTPS verschlüsselt den Transport, ersetzt aber keine umfassende Datenschutzstrategie
-- Die KI kann dir bei DNS-Einstellungen und Domain-Konfiguration helfen
-- **Auch mit eigener Domain und HTTPS gilt:** Keine Patientendaten auf öffentlichen Webseiten
+- Ein öffentliches Repository zeigt alle Dateien und den ganzen Verlauf. Prüfe vor dem Hochladen.
+- Veröffentlicht wird der fertige Build.
+- Der Agent erledigt die Technik, du gibst frei, was öffentlich wird.

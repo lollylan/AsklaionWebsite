@@ -1,123 +1,116 @@
 ---
-title: "Statische Webseiten mit GitHub Pages"
+title: "Dauerhaft und sicher betreiben"
 course: "deployment-basics"
 lesson_number: 3
-description: "Wie du eine einfache Webseite kostenlos im Internet veröffentlichst – aber nur wenn sie keine Patientendaten enthält."
+description: "Der richtige Rechner, Autostart, feste Adresse und getrennte Netze: So läuft dein Programm auch am Montagmorgen."
 video_url: ""
 ---
 
-# Statische Webseiten mit GitHub Pages
+# Dauerhaft und sicher betreiben
 
-> **Wichtiger Hinweis:** Dieser Kurs erklärt Deployment-Grundlagen für Programme ohne Patientendaten und ohne medizinische Bewertung. Programme mit Patientendaten brauchen professionelle Sicherheits- und Datenschutzberatung. Programme, die medizinisch bewerten, können unabhängig davon Medizinprodukte sein. Mehr dazu: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
+Die Anzeige läuft. Aber was ist nach dem nächsten Windows-Update? Und wer im Haus kann die Wartezeit eigentlich verstellen? In dieser Lektion wird aus dem Versuch ein verlässliches Werkzeug.
 
-Du hast eine Seite mit deinen Öffnungszeiten gebaut, eine Team-Vorstellung oder eine Informationsseite für deine Patienten. Solche Seiten ohne Patientendaten kannst du kostenlos ins Internet stellen – mit GitHub Pages.
+## Der richtige Rechner
 
-## Bevor wir anfangen: Was darf ins Internet?
+**Nicht der PVS-Server.** Ein fehlerhaftes Programm kann ihn ausbremsen oder einen Port belegen, den das Praxisverwaltungssystem braucht. Dieses Risiko lohnt sich nie.
 
-Dieser Punkt ist so wichtig, dass er vor jeder Anleitung stehen muss:
+**Am besten ein eigener kleiner Rechner.** Für Werkzeuge wie unsere Anzeige genügt ein sparsamer Mini-PC, auf dem weder PVS noch Patientendaten liegen. Fällt er aus, fehlt nur die Anzeige.
 
-**Ins Internet darf nur, was keine Patientendaten verarbeitet.**
+**Notfalls ein vorhandener Arbeitsplatz-PC.** Dann läuft dort nur das fertige Programm, nicht dein KI-Agent.
 
-| Darf ins Internet | Darf NICHT ins Internet |
+> **Achtung:** Installiere deinen KI-Agenten nicht auf einem Rechner mit Zugriff auf PVS oder Patientendaten. Er kann dort Dateien lesen und Befehle ausführen. Entwickle auf einem eigenen Gerät und bring nur das fertige Programm in die Praxis.
+
+## Von selbst starten
+
+Ein Programm, das jemand jeden Morgen per Doppelklick starten muss, fehlt spätestens im ersten Urlaub. Lass dir die Einrichtung vorbereiten:
+
+```
+Die Wartezeit-Anzeige soll dauerhaft auf einem Windows-PC
+in der Praxis laufen. Bereite alles dafür vor:
+
+1. Ein Paket mit allem, was das Programm dort braucht
+2. Ein Skript, das den automatischen Start nach einem
+   Neustart einrichtet, auch ohne dass sich jemand anmeldet
+3. Neustart des Programms, falls es abstürzt
+4. Ein Skript, das die Einrichtung wieder entfernt
+5. Eine kurze Anleitung für Laien
+
+Das Programm soll ohne Administratorrechte laufen.
+Ich führe die Skripte selbst aus. Erkläre mir vorher,
+was sie am PC verändern.
+```
+
+Stell außerdem in den Windows-Energieoptionen ein, dass der Rechner nicht in den **Ruhezustand** geht. Der Bildschirm darf ausgehen, der PC nicht.
+
+Ob alles klappt, zeigt nur ein Test: PC neu starten, nichts anfassen, Fernseher anschauen.
+
+## Eine feste Adresse
+
+Router vergeben IP-Adressen automatisch, und die können sich ändern. Dann sucht der Fernseher an der falschen Stelle.
+
+Die beste Lösung ist eine **Reservierung im Router**, oft „DHCP-Reservierung“ oder „immer die gleiche IPv4-Adresse zuweisen“ genannt. Der Router gibt dem Rechner dann immer dieselbe Adresse, und am PC änderst du nichts.
+
+Eine feste IP direkt in Windows geht auch, ist aber fehleranfälliger: Ein Tippfehler, und der PC ist vom Netz. Betreut ein IT-Dienstleister dein Netz, ist das für ihn eine Sache von Minuten.
+
+## Getrennte Netze
+
+Eine gut eingerichtete Praxis trennt ihre Netze:
+
+| Netz | Geräte |
 |---|---|
-| Öffnungszeiten | Anamnesebogen mit Patientenname |
-| Team-Vorstellung | Terminbuchung mit Patientendaten |
-| Wartezimmer-Infos | Befundübersicht |
-| Allgemeine Patienteninformationen | Wartezeit-Anzeige mit Patientennamen |
-| Praxis-Vorstellung / Anfahrt | Alles mit Eingabefeldern für Patienteninfos |
+| **Praxisnetz** | Arbeitsplätze, PVS-Server, Drucker |
+| **Gerätenetz** | Fernseher im Wartezimmer, Mini-PC für eigene Tools |
+| **Patienten-WLAN** | Handys der Patienten |
 
-Die Tabelle betrifft nur Patientendaten. Medizinische Rechner sind ein eigenes Thema: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
+Aus dem Patienten-WLAN darf nichts davon erreichbar sein.
 
-**Wenn du unsicher bist:** Stell dir vor, ein zufälliger Internetnutzer öffnet die Seite. Könnte er irgendwelche Patientendaten sehen oder eingeben? Dann gehört es nicht ins Internet.
-
-## Was ist eine statische Webseite?
-
-Es gibt zwei Arten von Webseiten:
-
-- **Statische Webseiten:** Fertige HTML-Dateien, die der Browser direkt anzeigt. Kein Server nötig, der im Hintergrund rechnet. Wie ein ausgedrucktes Informationsblatt – es verändert sich nicht.
-- **Dynamische Webseiten:** Brauchen einen Server, der auf Anfragen reagiert, Daten speichert und verarbeitet. Wie ein Praxisverwaltungssystem.
-
-Die meisten Tools, die du bisher gebaut hast (Anzeigen, Listen, Infoseiten), sind **statische Webseiten**. Sie funktionieren komplett im Browser des Nutzers – perfekt für GitHub Pages.
-
-## Was ist GitHub?
-
-GitHub ist eine Plattform, auf der Entwickler ihren Code speichern und verwalten. Stell es dir wie eine Cloud für Programmcode vor. **GitHub Pages** ist ein kostenloser Dienst von GitHub, der aus deinem Code eine öffentlich erreichbare Webseite macht.
-
-Du brauchst dafür:
-- Einen GitHub-Account (kostenlos)
-- Deine fertigen Webseiten-Dateien (HTML, CSS, JavaScript)
-
-## Schritt für Schritt: Deine erste Veröffentlichung
-
-### Schritt 1: GitHub-Account erstellen
-
-1. Öffne [github.com](https://github.com)
-2. Klicke auf "Sign up"
-3. Erstelle einen Account mit deiner E-Mail-Adresse
-4. Bestätige deine E-Mail
-
-### Schritt 2: Die KI dein Projekt vorbereiten lassen
-
-Sag der KI:
+Damit entsteht eine praktische Frage: Der Empfang sitzt im Praxisnetz, die Anzeige läuft im Gerätenetz. Damit der Empfang die Wartezeit eintragen kann, braucht es **eine gezielte Freigabe** in der Firewall. Diesen Text kannst du deinem IT-Dienstleister schicken:
 
 ```
-Bereite mein Projekt für die Veröffentlichung auf GitHub Pages vor.
-Erstelle die nötigen Dateien und erkläre mir Schritt für Schritt,
-wie ich es auf GitHub hochlade und als Webseite veröffentliche.
+Ich betreibe eine Wartezeit-Anzeige ohne Patientendaten
+auf einem Mini-PC im Gerätenetz.
+
+Bitte freigeben: Empfangs-PC → Mini-PC, nur dieser eine Port.
+Bitte nicht freigeben: Mini-PC → Praxisnetz.
+Kein Zugriff aus dem Patienten-WLAN, keine Freigabe
+aus dem Internet.
+Bitte außerdem eine feste IP für den Mini-PC reservieren.
 ```
 
-Die KI wird dir die konkreten Schritte für dein spezifisches Projekt erklären – das kann je nach verwendeter Technologie leicht unterschiedlich sein.
+Gibt es bei dir noch keine getrennten Netze, lass das einrichten, **bevor** du eigene Programme ins Praxisnetz stellst.
 
-### Schritt 3: Repository erstellen
+> **Gut zu wissen:** Für Vertragsarztpraxen ist die IT-Sicherheitsrichtlinie nach § 390 SGB V verbindlich. Dazu gehört auch ein Netzplan. Trag neue Geräte wie den Mini-PC dort ein. Die aktuellen Anforderungen findest du bei der [KBV](https://www.kbv.de/praxis/digitalisierung/it-sicherheit).
 
-1. Auf GitHub: Klicke auf das **"+"** oben rechts → **"New repository"**
-2. Name: z.B. `praxis-infoseite` (keine Leerzeichen, keine Umlaute)
-3. Wähle **"Public"** (für GitHub Pages nötig im kostenlosen Plan)
-4. Klicke auf **"Create repository"**
+## Wer darf was ändern?
 
-### Schritt 4: Dateien hochladen
+Wer die Adresse der Empfangsansicht kennt, kann die Wartezeit verstellen. Bei einer Wartezeit ist das ärgerlich, aber harmlos. Trotzdem gehört eine einfache Sperre dazu:
 
-1. In deinem neuen Repository: Klicke auf **"uploading an existing file"**
-2. Ziehe deine Webseiten-Dateien per Drag & Drop ins Fenster
-3. Klicke auf **"Commit changes"**
-
-### Schritt 5: GitHub Pages aktivieren
-
-1. Gehe zu **Settings** → **Pages** (im linken Menü)
-2. Unter "Source": Wähle **"Deploy from a branch"**
-3. Branch: **"main"**, Ordner: **"/ (root)"**
-4. Klicke auf **"Save"**
-5. Warte 1–2 Minuten
-
-Deine Webseite ist jetzt erreichbar unter:
 ```
-https://dein-username.github.io/praxis-infoseite
+Die Ansicht /empfang soll nur vom Empfangs-PC aus
+erreichbar sein, die Ansicht /anzeige auch vom Fernseher.
+Prüfe das auf dem Server, nicht nur im Browser.
+Sag mir, welche IP-Adressen du dafür brauchst.
 ```
 
-## Was GitHub Pages nicht kann
+Das ersetzt kein Rechtekonzept. Soll ein Programm wirklich vertrauliche Daten schützen, hast du den Rahmen dieses Kurses verlassen.
 
-GitHub Pages ist für **statische Webseiten**. Das bedeutet:
+## Bevor es losgeht
 
-- Keine Datenbanken
-- Keine Benutzerkonten oder Login-Systeme
-- Keine serverseitige Verarbeitung
-- Keine E-Mail-Funktionen
+- [ ] Läuft nicht auf dem PVS-Server
+- [ ] Startet nach einem Neustart von selbst
+- [ ] Rechner geht nicht in den Ruhezustand
+- [ ] Adresse ist fest vergeben
+- [ ] Vom Patienten-WLAN aus getestet: Die Seite lädt **nicht**
+- [ ] Im Router ist keine Portfreigabe ins Internet eingerichtet
+- [ ] Kopie des Projekts liegt an einem zweiten Ort
+- [ ] Das Team weiß, was zu tun ist, wenn die Anzeige ausfällt
 
-Für die meisten Informationsseiten ist das kein Problem – sie brauchen nichts davon.
-
-## Sicherheitshinweise für öffentliche Webseiten
-
-Auch wenn dein Tool keine Patientendaten verarbeitet, beachte:
-
-- **Impressumspflicht:** Jede öffentliche Webseite in Deutschland braucht ein Impressum mit deinem Namen und deiner Adresse (§ 5 Digitale-Dienste-Gesetz, DDG).
-- **Keine versteckten Eingabefelder:** Stelle sicher, dass niemand versehentlich Patientendaten in dein Tool eingeben kann.
-- **Medizinische Rechner:** Sie gehören nicht einfach ins Netz. Ein Hinweis auf „Übungsprojekt“ reicht nicht. Mehr dazu: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
-- **Regelmäßig prüfen:** Schau ab und zu nach, ob deine Seite noch funktioniert und aktuell ist.
+> **Aufgabe:** Starte den Rechner neu und stopp die Zeit, bis die Anzeige wieder da ist, ohne dass du etwas anklickst.
 
 ## Zusammenfassung
 
-- GitHub Pages ist kostenlos und ideal für einfache Webseiten ohne Patientendaten
-- Statische Seiten (Infoseiten, Öffnungszeiten, Team-Vorstellung) funktionieren perfekt
-- **Keine Patientendaten auf öffentlichen Webseiten** – ohne Ausnahme
-- Impressumspflicht und Haftungshinweise beachten
-- Die KI kann dir bei der Vorbereitung und Veröffentlichung helfen
+- Eigene Programme laufen am besten auf einem eigenen kleinen Rechner, nie auf dem PVS-Server.
+- Autostart, kein Ruhezustand und eine feste Adresse machen den Betrieb verlässlich.
+- Zwischen getrennten Netzen wird nur freigegeben, was wirklich nötig ist.
+
+Weiter geht es mit dem zweiten Beispiel, der Infoseite im Internet.

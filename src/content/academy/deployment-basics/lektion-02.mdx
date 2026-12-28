@@ -1,175 +1,102 @@
 ---
-title: "Localhost und dein Praxisnetz"
+title: "Ins Praxisnetz: die Anzeige auf dem Fernseher"
 course: "deployment-basics"
 lesson_number: 2
-description: "Wie du dein Programm im lokalen Netzwerk erreichbar machst – und warum Netzwerk-Sicherheit dabei entscheidend ist."
+description: "Du baust die Wartezeit-Anzeige und öffnest sie auf einem zweiten Gerät. Mit Hilfe, wenn die Seite nicht lädt."
 video_url: ""
 ---
 
-# Localhost und dein Praxisnetz
+# Ins Praxisnetz: die Anzeige auf dem Fernseher
 
-> **Wichtiger Hinweis:** Dieser Kurs erklärt Deployment-Grundlagen für Programme ohne Patientendaten und ohne medizinische Bewertung. Programme mit Patientendaten brauchen professionelle Sicherheits- und Datenschutzberatung. Programme, die medizinisch bewerten, können unabhängig davon Medizinprodukte sein. Mehr dazu: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
+Am Ende dieser Lektion trägst du am PC eine Wartezeit ein, und ein zweites Gerät zeigt sie an.
 
-Du hast ein Praxis-Tool gebaut und willst es auf einem zweiten Gerät nutzen – zum Beispiel eine Wartezeit-Anzeige auf dem Fernseher im Wartezimmer. Dafür muss dein Programm **im lokalen Netzwerk** erreichbar sein, nicht nur auf deinem eigenen Rechner.
+> **Empfehlung:** Mach diese Lektion zuerst zu Hause, mit deinem PC und deinem Handy im selben WLAN. In die Praxis kommt das Programm erst, wenn alles läuft und du Lektion 3 kennst.
 
-## Was ist localhost?
+## Adresse und Port
 
-Wenn du ein Programm startest, zeigt dir der Browser eine Adresse wie:
+Startest du ein Programm, siehst du im Browser eine Adresse wie `http://localhost:4321`.
 
-```
-http://localhost:4321
-```
+Stell dir deinen Rechner als Mehrfamilienhaus vor: **localhost** heißt „dieses Haus hier“, die Zahl dahinter ist die Wohnungsnummer, der **Port**. Andere Geräte können mit „dieses Haus hier“ nichts anfangen, denn sie würden bei sich selbst klingeln. Sie brauchen die Straßenadresse deines Rechners, die **IP-Adresse**, zum Beispiel `192.168.1.42`.
 
-**localhost** bedeutet: "dieser Rechner hier". Die Zahl nach dem Doppelpunkt (**4321**) ist der **Port** – eine Art Türnummer. Dein Rechner hat tausende Ports, und jedes Programm benutzt einen davon.
+## Schritt 1: Die Anzeige bauen
 
-Stell dir deinen Rechner als Mehrfamilienhaus vor: Die IP-Adresse ist die Straßenadresse, der Port ist die Wohnungsnummer. `localhost:4321` heißt also: "Mein eigener Rechner, Wohnung 4321."
-
-## Vom localhost ins Netzwerk
-
-Damit andere Geräte im Praxisnetz dein Programm sehen, musst du zwei Dinge tun:
-
-### 1. Die IP-Adresse deines Rechners herausfinden
-
-Dein Rechner hat im Netzwerk eine eigene Adresse (z.B. `192.168.1.42`). So findest du sie:
-
-**Windows:** Eingabeaufforderung öffnen (Windows-Taste, "cmd" tippen), dann:
-```
-ipconfig
-```
-Suche nach "IPv4-Adresse" – das ist deine Netzwerk-Adresse.
-
-**Mac:** Terminal öffnen, dann:
-```
-ifconfig | grep "inet "
-```
-
-### 2. Das Programm ans Netzwerk binden
-
-Standardmäßig hört dein Programm nur auf `localhost` – also nur auf Anfragen vom eigenen Rechner. Du musst es anweisen, auch auf Anfragen aus dem Netzwerk zu reagieren.
-
-Sag der KI:
-
-```
-Ändere den Startbefehl so, dass das Programm nicht nur auf
-localhost hört, sondern auf allen Netzwerk-Interfaces.
-Ich möchte es von anderen Geräten im lokalen Netzwerk erreichen.
-```
-
-Technisch bedeutet das meistens, `--host 0.0.0.0` zum Startbefehl hinzuzufügen. Aber das muss dich nicht kümmern – die KI weiß das.
-
-### 3. Von einem anderen Gerät zugreifen
-
-Auf dem Fernseher im Wartezimmer (oder einem Tablet, Smartphone, einem anderen PC) öffnest du den Browser und tippst:
-
-```
-http://192.168.1.42:4321
-```
-
-(Deine IP-Adresse + der Port deines Programms)
-
-**Fertig.** Dein Programm läuft auf dem Praxis-PC und wird auf dem Wartezimmer-Bildschirm angezeigt.
-
-## Praktisches Beispiel: Wartezimmer-Anzeige
+Gib deinem KI-Agenten diesen Auftrag:
 
 ```
 Erstelle eine Wartezeit-Anzeige für mein Wartezimmer.
 
-Ansicht 1 (für meine MFA am Empfangs-PC):
-- Eingabefeld für die geschätzte Wartezeit in Minuten
-- Button "Aktualisieren"
+Ansicht 1 für den Empfang (/empfang):
+- Zahlenfeld für die Wartezeit in Minuten, 0 bis 180
+- Knopf "Aktualisieren"
+- Kein Freitextfeld
 
-Ansicht 2 (für den Fernseher im Wartezimmer):
-- Große Anzeige: "Aktuelle Wartezeit: ca. XX Minuten"
-- Die Anzeige aktualisiert sich automatisch,
-  wenn die MFA die Zeit ändert
-- Schrift groß genug, um aus 3 Metern lesbar zu sein
+Ansicht 2 für den Fernseher (/anzeige):
+- Große Schrift: "Aktuelle Wartezeit: ca. XX Minuten"
+- Aktualisiert sich von selbst
+- Zeigt einen neutralen Hinweis, wenn die Verbindung fehlt
 
-Beide Ansichten sollen über den Browser im lokalen
-Netzwerk erreichbar sein.
+Beide Ansichten sollen im lokalen Netzwerk erreichbar sein.
+Das Programm soll ohne Internet funktionieren.
+Starte die fertige Version, nicht den Entwicklungsserver,
+und nenne mir die Adressen für beide Ansichten.
 ```
 
-## Netzwerk-Sicherheit: Das musst du wissen
+Zwei Punkte darin sind wichtig:
 
-Sobald dein Programm im Netzwerk erreichbar ist, können **alle Geräte im selben Netzwerk** darauf zugreifen. Das ist ein Sicherheitsthema, besonders in einer Arztpraxis.
+- **Im lokalen Netzwerk erreichbar:** Viele Programme antworten zunächst nur dem eigenen Rechner. Der Agent stellt das um. Falls du `0.0.0.0` liest: Das bedeutet „nimm Anfragen aus dem Netzwerk an“.
+- **Nicht der Entwicklungsserver:** Der ist zum Bauen gedacht und nicht für den Dauerbetrieb.
 
-### Getrennte Netzwerkbereiche sind Pflicht
+## Schritt 2: Auf dem eigenen Rechner testen
 
-Eine gut eingerichtete Praxis hat **mindestens drei getrennte Netzwerkbereiche:**
+Öffne beide Ansichten in zwei Browserfenstern. Trag 20 ein und klick auf „Aktualisieren“. Springt die Anzeige um? Dann weiter.
 
-| Bereich | Geräte | Zugriff |
-|---|---|---|
-| **Praxis-LAN** (Kabel) | Praxis-PCs, Drucker, PVS-Server | Nur für Praxispersonal, per Kabel verbunden |
-| **Geräte-WLAN** | Wartezimmer-TV, Tablet für Anamnese | Eigenes WLAN, nur für Praxis-Geräte |
-| **Patienten-WLAN** | Smartphones der Patienten | Komplett getrennt, kein Zugriff auf Praxis-Geräte |
+## Schritt 3: Vom zweiten Gerät öffnen
 
-**Warum ist das wichtig?** Wenn dein Patienten-WLAN und dein Praxis-LAN im selben Netzwerk laufen, könnte theoretisch jedes Patienten-Smartphone auf dein Praxis-Tool zugreifen. Das ist ein schwerer Datenschutzverstoß.
+Tippe auf dem Handy oder Fernseher die Adresse ein, die der Agent genannt hat, zum Beispiel:
 
-### Dedizierte Firewall
+```
+http://192.168.1.42:4321/anzeige
+```
 
-Eine Praxis-Firewall ist keine Option, sondern Pflicht. Sie:
+Falls du die IP-Adresse selbst nachsehen willst: Öffne unter Windows die Eingabeaufforderung, tippe `ipconfig` und such nach „IPv4-Adresse“. Auf dem Mac steht sie in den Systemeinstellungen unter „Netzwerk“.
 
-- Trennt die Netzwerkbereiche voneinander
-- Verhindert, dass das Patienten-WLAN auf Praxis-Geräte zugreift
-- Blockiert unerwünschte Verbindungen von außen
-- Protokolliert Zugriffe (wichtig für die DSGVO-Dokumentation)
+## Wenn die Seite nicht lädt
 
-> **Empfehlung:** Wenn deine Praxis keine dedizierte Firewall und keine Netztrennung hat, lass das von einem IT-Dienstleister einrichten, **bevor** du Praxis-Tools im Netzwerk bereitstellst. Die Kosten dafür sind überschaubar und die Investition schützt nicht nur deine Tools, sondern dein gesamtes Praxisnetz.
+Das passiert häufig und ist meist schnell gelöst. Geh der Reihe nach vor:
 
-### Nicht auf dem PVS-Rechner: Der richtige Computer für deine Tools
+| Test | Klappt es nicht, liegt es an |
+|---|---|
+| Am PC `http://localhost:4321/anzeige` öffnen | dem Programm: Es läuft nicht. |
+| Am PC die Adresse mit der IP öffnen | der Einstellung: Das Programm antwortet nur localhost, oder die IP ist falsch. |
+| Am zweiten Gerät die Adresse mit der IP öffnen | der Firewall, oder die Geräte sind in verschiedenen Netzen. |
 
-Eine wichtige Empfehlung: **Lasse deine selbst programmierten Tools nicht auf dem gleichen Rechner laufen, auf dem dein Praxisverwaltungssystem (PVS) läuft.** Der Grund: Ein fehlerhaftes Programm könnte im schlimmsten Fall Systemressourcen blockieren, Ports belegen oder instabil laufen – und damit den PVS-Betrieb stören. Die Datenbank deines PVS ist das Herzstück deiner Praxis, und das Risiko, dass ein Vibecoding-Experiment sie beeinträchtigt, solltest du minimieren.
+### Der häufigste Grund: die Windows-Firewall
 
-**Drei Optionen für den richtigen Rechner:**
+Beim ersten Start fragt Windows oft, ob das Programm im Netzwerk kommunizieren darf. Erlaube es nur für **private Netzwerke**. Hast du das Fenster weggeklickt, blockiert Windows den Zugriff.
 
-**Option 1: Ein vorhandener Client-PC**
-Der einfachste Weg. Nutze einen Praxis-PC, der ohnehin dauerhaft eingeschaltet ist – zum Beispiel den Rechner an der Anmeldung. Dort laufen deine Tools im Hintergrund und sind im Netzwerk erreichbar. Der PC muss kein Leistungswunder sein – die meisten Praxis-Tools sind anspruchslos.
+```
+Am PC funktioniert die Anzeige, auch über die IP-Adresse.
+Vom Handy im selben WLAN lädt sie nicht.
 
-**Option 2: Ein dedizierter Praxis-Tool-Server**
-Wenn du regelmäßig eigene Tools betreibst, lohnt sich ein eigener kleiner Rechner nur für diesen Zweck. Das kann ein günstiger Mini-PC sein (ab ca. 200 EUR), der leise unter dem Schreibtisch steht und rund um die Uhr läuft.
+Prüfe, ob die Windows-Firewall den Port blockiert und ob
+mein Netzwerk als privat oder öffentlich eingestuft ist.
+Schlage mir eine Regel vor, die nur diesen einen Port
+für das lokale Netzwerk freigibt. Erkläre sie mir,
+bevor du etwas änderst.
+```
 
-**Option 3: Server mit Grafikkarte für lokale KI**
-Wenn du in Zukunft KI-Berechnungen lokal durchführen möchtest – also ohne Cloud-Anbindung – brauchst du einen Rechner mit einer leistungsfähigen Grafikkarte (GPU). Damit könntest du z.B. lokale Sprachmodelle betreiben, die keine Daten ins Internet senden. Das ist die aufwändigste, aber auch die datenschutzfreundlichste Option.
+> **Achtung:** Schalte die Firewall nie ganz ab, auch nicht „nur kurz zum Testen“. Freigegeben wird immer nur der eine Port, den dein Programm braucht.
 
-### Statische IP-Adresse einrichten
+### Der zweithäufigste Grund: verschiedene Netze
 
-Wenn dein Tool-Rechner im Netzwerk immer unter derselben Adresse erreichbar sein soll (z.B. `http://192.168.1.100:4321`), braucht er eine **statische IP-Adresse**. Standardmäßig vergibt dein Router die IP-Adressen automatisch (DHCP) – das heißt, die Adresse kann sich nach einem Neustart ändern. Für einen Server, den andere Geräte zuverlässig finden müssen, ist das unpraktisch.
+Ein Gast-WLAN ist absichtlich vom restlichen Netz getrennt. Steckt das Handy dort, kann es deinen PC nicht erreichen. Zu Hause wechselst du einfach das WLAN. In der Praxis ist diese Trennung gewollt; wie du damit umgehst, steht in Lektion 3.
 
-**So richtest du eine statische IP ein (Windows):**
-
-1. Öffne **Einstellungen** → **Netzwerk und Internet** → **Ethernet** (oder WLAN)
-2. Klicke auf deine aktive Verbindung → **IP-Einstellungen bearbeiten**
-3. Wähle **Manuell** statt **Automatisch (DHCP)**
-4. Trage folgende Werte ein:
-
-| Feld | Beispielwert | Erklärung |
-|---|---|---|
-| IP-Adresse | `192.168.1.100` | Eine freie Adresse in deinem Netzwerk |
-| Subnetzmaske | `255.255.255.0` | Meistens dieser Standardwert |
-| Gateway | `192.168.1.1` | Die IP-Adresse deines Routers |
-| Bevorzugter DNS | `192.168.1.1` | Meistens identisch mit dem Gateway |
-
-5. Speichern.
-
-**Wichtig:**
-- Wähle eine IP-Adresse **außerhalb** des DHCP-Bereichs deines Routers (im Router-Menü einsehbar), damit es keine Konflikte gibt
-- Notiere dir die IP-Adresse – du brauchst sie, um die Tools von anderen Geräten aufzurufen
-- Falls du unsicher bist: Dein IT-Dienstleister kann die statische IP in wenigen Minuten einrichten
-
-Alternativ kannst du auch im **Router** eine feste IP für den Rechner reservieren (DHCP-Reservierung). Das hat den Vorteil, dass du am Rechner selbst nichts umstellen musst – der Router vergibt ihm dann immer dieselbe Adresse.
-
-### Einfache Checkliste für sichere Nutzung im Praxisnetz
-
-1. Praxis-PCs und Patienten-WLAN sind **getrennte** Netzwerke
-2. Eine Firewall regelt, wer auf was zugreifen darf
-3. Dein Praxis-Tool läuft nur im **Praxis-LAN oder Geräte-WLAN**, nie im Patienten-Netz
-4. Der Port deines Programms ist nicht von außen (Internet) erreichbar
-5. Wenn das Tool Patientendaten anzeigt: Zugriff nur von autorisierten Geräten
+> **Aufgabe:** Ändere die Wartezeit am PC und schau zu, wie das zweite Gerät umspringt. Beende dann das Programm: Erscheint auf dem zweiten Gerät der neutrale Hinweis, oder bleibt eine veraltete Zahl stehen?
 
 ## Zusammenfassung
 
-- **localhost** = nur dein Rechner. **Netzwerk** = andere Geräte im selben Netz.
-- Die KI kann dir helfen, dein Programm im Netzwerk erreichbar zu machen.
-- **Nicht auf dem PVS-Rechner:** Eigene Tools gehören auf einen separaten Client-PC oder dedizierten Server, um die PVS-Datenbank nicht zu gefährden.
-- Für zuverlässige Erreichbarkeit: **Statische IP-Adresse** einrichten.
-- **Netzwerk-Sicherheit ist kein optionales Extra:** Getrennte Netzbereiche und eine Firewall sind Grundvoraussetzung für den Betrieb von Praxis-Tools im Netzwerk.
-- Praxis-Tools gehören ins Praxis-LAN, **niemals** ins Patienten-WLAN.
+- Andere Geräte erreichen dein Programm über IP-Adresse und Port, nicht über localhost.
+- Lädt die Seite nicht, prüfst du erst das Programm, dann die Adresse, dann Firewall und Netz.
+- Gib nur den einen Port frei und nur für das lokale Netzwerk.
+
+Noch hängt alles daran, dass du das Programm selbst startest. Das ändern wir jetzt.

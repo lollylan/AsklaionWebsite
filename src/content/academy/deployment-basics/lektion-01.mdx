@@ -1,73 +1,71 @@
 ---
-title: "Was bedeutet Deployment?"
+title: "Welche Stufe brauchst du?"
 course: "deployment-basics"
 lesson_number: 1
-description: "Dein Programm läuft auf deinem Rechner – aber wie kommt es auf andere Geräte, ins Praxisnetz oder ins Internet?"
+description: "Eigener Rechner, Praxisnetz oder Internet: So findest du heraus, wohin dein Programm gehört."
 video_url: ""
 ---
 
-# Was bedeutet Deployment?
+# Welche Stufe brauchst du?
 
-> **Wichtiger Hinweis:** Dieser Kurs erklärt Deployment-Grundlagen für Programme ohne Patientendaten und ohne medizinische Bewertung. Programme mit Patientendaten brauchen professionelle Sicherheits- und Datenschutzberatung. Programme, die medizinisch bewerten, können unabhängig davon Medizinprodukte sein. Mehr dazu: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
+Dein Programm läuft auf deinem Computer. Aber wie kommt es auf den Fernseher im Wartezimmer oder auf die Handys deiner Patienten? Diesen Schritt nennt man **Deployment**: ein Programm dort bereitstellen, wo es gebraucht wird.
 
-Du hast mit VibeCoding ein Praxis-Tool gebaut – einen Haltbarkeits-Check, eine Wartezeit-Anzeige oder ein Formular. Es läuft auf deinem Computer. Aber wie kommt es auf den Bildschirm im Wartezimmer? Wie können deine MFA es nutzen? Und wann macht es Sinn, es ins Internet zu stellen?
+> **Wichtiger Hinweis:** Dieser Kurs gilt für Programme **ohne Patientendaten** und **ohne medizinische Bewertung**. Für alles andere brauchst du vorher Fachleute, auch wenn es nur im Praxisnetz läuft. Ob dein Programm darunterfällt, klärt der [Selbsttest](/academy/vibecoding-grenzen/lektion-01#der-selbsttest).
 
-## Die drei Stufen der Erreichbarkeit
+## Was du in diesem Kurs baust
 
-### Stufe 1: Nur auf deinem Rechner (localhost)
+Zwei Beispiele begleiten dich:
 
-Wenn du ein Programm mit der KI erstellst und es startest, läuft es auf **deinem Rechner**. Im Browser siehst du eine Adresse wie `http://localhost:4321`. Das bedeutet: Nur du kannst es sehen und benutzen – kein anderes Gerät im Netzwerk hat Zugriff.
+- **Die Wartezeit-Anzeige:** Am Empfang trägt jemand „20 Minuten“ ein, der Fernseher im Wartezimmer zeigt es an. Sie kommt ins Praxisnetz (Lektion 2 und 3).
+- **Die Infoseite:** Öffnungszeiten, Anfahrt, Team. Sie kommt ins Internet (Lektion 4 und 5).
 
-**Geeignet für:** Ausprobieren, Testen, eigene Werkzeuge, die nur du brauchst.
+In Lektion 6 geht es darum, beides zu ändern, zu reparieren und wieder abzuschalten.
 
-### Stufe 2: Im Praxisnetz (lokales Netzwerk)
+## Die drei Stufen
 
-Dein Praxis-PC ist mit einem Netzwerk verbunden – genauso wie die PCs deiner MFA und möglicherweise ein Bildschirm im Wartezimmer. Du kannst dein Programm so einrichten, dass andere Geräte **im selben Netzwerk** darauf zugreifen können.
-
-**Geeignet für:** Wartezimmer-Anzeigen, Praxis-interne Tools, die mehrere Arbeitsplätze nutzen.
-
-### Stufe 3: Im Internet (öffentlich)
-
-Du stellst dein Programm auf einen Server im Internet. Jeder mit der Adresse kann darauf zugreifen – deine Patienten, Kollegen oder die ganze Welt.
-
-**Geeignet für:** Informationsseiten, Inhalte ohne Patientendaten und ohne medizinische Bewertung, Praxis-Webseite.
-
-## Wann brauche ich welche Stufe?
-
-| Anwendungsfall | Stufe | Beispiel |
+| Stufe | Wer kommt dran? | Beispiel |
 |---|---|---|
-| Eigenes Arbeitstool | Localhost | Geräte-Wartungsliste für dich allein |
-| Mehrere Arbeitsplätze | Praxisnetz | Wartezimmer-Aufrufsystem |
-| Informationen für Patienten | Internet | Anfahrtsbeschreibung, Infoblätter |
-| Tool mit Patientendaten | **Nur lokal oder Praxisnetz** | Anamnesebogen, Befundübersicht |
+| **1. Eigener Rechner** | Nur du | Geräte-Wartungsliste für dich allein |
+| **2. Praxisnetz** | Geräte im selben Netzwerk | Wartezeit-Anzeige, Dienstplan |
+| **3. Internet** | Jeder auf der Welt | Öffnungszeiten, Anfahrt, Team |
 
-## Die wichtigste Regel: Patientendaten und Internet
+Mit jeder Stufe wächst der Kreis derer, die dein Programm öffnen können, und damit auch der Aufwand für die Sicherheit. Nimm deshalb immer die **niedrigste Stufe, die reicht**. Viele gute Praxis-Tools bleiben für immer auf Stufe 1.
 
-> **Sobald ein Programm Patientendaten verarbeitet, darf es nicht einfach ins Internet gestellt werden.** Das ist keine optionale Empfehlung, sondern eine rechtliche Pflicht nach DSGVO. Verstöße können Bußgelder von bis zu 20 Millionen Euro oder 4% des Jahresumsatzes nach sich ziehen.
+## Braucht dein Programm einen Server?
 
-Was "Patientendaten" bedeutet:
-- Name, Geburtsdatum, Adresse
-- Diagnosen, Befunde, Medikamente
-- Termine, Versicherungsdaten
-- Alles, was einen Patienten identifizierbar macht
+Diese Frage entscheidet, wie du es bereitstellst:
 
-**Faustregel:** Wenn dein Tool irgendein Eingabefeld hat, in das jemand einen Patientennamen tippen könnte, gehört es **nicht** ins öffentliche Internet. Punkt.
+- **Statisch:** Das Programm besteht nur aus fertigen Dateien, die der Browser anzeigt. Es ist wie ein ausgehängtes Infoblatt: Alle sehen dasselbe, niemand kann etwas eintragen, das andere dann sehen. Unsere Infoseite ist statisch.
+- **Mit Server:** Im Hintergrund läuft ein Programm, das Eingaben annimmt und an andere Geräte weitergibt. Die Wartezeit-Anzeige braucht das, weil der Fernseher wissen muss, was am Empfang eingetragen wurde.
 
-Infoseiten ohne Patientenbezug kannst du in der Regel veröffentlichen. Aber „kein Patientenbezug“ bedeutet nicht automatisch „kein Medizinprodukt“: Rechner und Tabellen mit medizinischer Einordnung prüfst du vorher mit dem [Selbsttest](/academy/vibecoding-grenzen/lektion-01#der-selbsttest). Beachte außerdem: Für die inhaltliche Richtigkeit haftest du trotzdem – wenn dein Rechner falsche Ergebnisse liefert oder deine Infoseite medizinisch fehlerhafte Angaben enthält, bist du als Urheber dafür verantwortlich.
+Statische Seiten kannst du kostenlos bei GitHub Pages veröffentlichen. Programme mit Server brauchen einen Rechner, der dauerhaft läuft.
 
-## Lokal heißt nicht automatisch sicher
+Du bist unsicher? Frag deinen KI-Agenten:
 
-Auch wenn dein Programm nur auf deinem Rechner läuft, ist das kein Freibrief:
+```
+Schau dir mein Projekt an. Ist es eine rein statische Seite
+oder braucht es einen laufenden Server?
+Wo werden Eingaben gespeichert, und sehen andere Geräte
+dieselben Daten? Erkläre es mir ohne Fachbegriffe.
+Ändere noch nichts.
+```
 
-- **Dein Browser kommuniziert mit der KI in der Cloud.** Die Prompts, die du schreibst, verlassen deinen Rechner. Auch Dateien im Projektordner, die der Agent liest, können an den Anbieter gehen. Keine echten Patientendaten in Prompts eingeben oder im Projektordner ablegen.
-- **Localhost bedeutet nur: nicht über das Netzwerk erreichbar.** Die Dateien auf deinem Rechner sind trotzdem so sicher (oder unsicher) wie dein Rechner selbst.
-- **Backups und Verschlüsselung** gelten auch für selbstgebaute Tools – genau wie für dein Praxisverwaltungssystem.
+## Patientendaten: hier ist Schluss
+
+Patientendaten sind mehr als Diagnosen. Auch Name, Geburtsdatum, Termin oder Versicherungsnummer gehören dazu, also alles, was einen Patienten erkennbar macht.
+
+- **Internet:** Kein selbstgebautes Programm, in dem Patientendaten stehen oder eingegeben werden können.
+- **Praxisnetz:** Auch hier nicht ohne Fachleute. Du brauchst unter anderem Zugriffsrechte, Protokolle, Backups und ein Löschkonzept.
+- **Eigener Rechner:** Dein KI-Agent liest den Projektordner, und was er liest, geht in der Regel an den Anbieter. Arbeite nur mit erfundenen Daten.
+
+Achte auch auf **Freitextfelder**. In ein Feld „Bemerkung“ schreibt früher oder später jemand „Frau Müller, Zimmer 2“. Für die Wartezeit-Anzeige genügt deshalb ein Zahlenfeld.
+
+> **Aufgabe:** Such dir ein Programm aus, das du schon gebaut hast. Welche Stufe reicht? Braucht es einen Server? Könnte jemand einen Patientennamen eintippen?
 
 ## Zusammenfassung
 
-- **Localhost:** Nur für dich. Zum Testen und für persönliche Werkzeuge.
-- **Praxisnetz:** Für dein Team. Braucht Netzwerk-Sicherheit (mehr dazu in der nächsten Lektion).
-- **Internet:** Für die Welt. Nur für Inhalte ohne Patientendaten.
-- **Patientendaten + Internet = Nein.** Außer du hast professionelle IT-Sicherheit und DSGVO-Konformität.
+- Wähle die niedrigste Stufe, die reicht.
+- Statische Seiten bestehen nur aus Dateien. Sobald mehrere Geräte Daten teilen, brauchst du einen Server.
+- Patientendaten und medizinische Bewertung: erst Fachleute, auf jeder Stufe.
 
-In der nächsten Lektion zeigen wir dir, wie du dein Programm sicher im Praxisnetz bereitstellst.
+In der nächsten Lektion bringst du die Wartezeit-Anzeige auf den Fernseher.

@@ -1,0 +1,137 @@
+---
+title: "Aktualisieren, reparieren, abschalten"
+course: "deployment-basics"
+lesson_number: 6
+description: "Was nach der Veröffentlichung kommt: Änderungen einspielen, Fehler zurücknehmen und Programme sauber beenden. Mit Checkliste."
+video_url: ""
+---
+
+# Aktualisieren, reparieren, abschalten
+
+Neue Öffnungszeiten, ein Tippfehler, eine Anzeige, die plötzlich leer bleibt: Die meiste Arbeit kommt nach der Veröffentlichung. Mit ein paar Gewohnheiten bleibt sie klein.
+
+## Änderungen einspielen
+
+Der Ablauf ist immer gleich: **sichern, lokal ändern, prüfen, veröffentlichen, noch einmal prüfen.** Ändere nie direkt am laufenden Programm.
+
+**Für die Infoseite:**
+
+```
+Ändere die Öffnungszeiten am Mittwoch auf 8 bis 12 Uhr.
+Zeige mir die Änderung zuerst lokal im Browser.
+Wenn ich zustimme: Sichere den Stand mit Git,
+erstelle den Build neu und veröffentliche ihn.
+Prüfe danach, ob die neue Zeit online steht.
+```
+
+**Für die Wartezeit-Anzeige:**
+
+```
+Ich habe eine neue Version der Wartezeit-Anzeige getestet.
+Erstelle ein Update-Paket für den Praxis-PC.
+Die alte Version soll als Sicherung erhalten bleiben,
+damit ich mit einem Schritt zurück kann.
+Schreib mir eine kurze Anleitung dazu.
+```
+
+Spiel Updates nicht am Montagmorgen ein, sondern dann, wenn ein Ausfall niemanden stört.
+
+## Einen Fehler zurücknehmen
+
+**Git** merkt sich jeden gesicherten Stand deines Projekts, wie Speicherpunkte in einem Spiel. Damit kommst du zurück, wenn eine Änderung etwas kaputt gemacht hat:
+
+```
+Seit der letzten Veröffentlichung ist die Startseite leer.
+Stelle zuerst den letzten funktionierenden Stand wieder her
+und veröffentliche ihn. Suche erst danach die Ursache.
+Lösche dabei nichts aus dem Verlauf.
+```
+
+Die Reihenfolge ist Absicht: Erst läuft es wieder, dann wird geforscht.
+
+## Wenn die Anzeige ausfällt
+
+Häng dem Team eine kurze Anleitung an den Empfang:
+
+1. Ist der Mini-PC an? Falls nicht: einschalten und kurz warten.
+2. Ist der Fernseher im richtigen WLAN? Seite neu laden.
+3. Hilft das nicht: Mini-PC einmal neu starten.
+4. Immer noch nichts: Fernseher aus, Wartezeit ansagen, Bescheid geben.
+
+Punkt 4 ist der wichtigste. Die Praxis muss **ohne** dein Programm weiterarbeiten können.
+
+## Regelmäßig nachsehen
+
+Trag dir einen festen Termin ein, zum Beispiel einmal im Quartal:
+
+- Stimmen Öffnungszeiten, Team und Impressum noch?
+- Funktioniert die Seite am Handy?
+- Hat der Mini-PC die Windows-Updates bekommen?
+- Gibt es Sicherheitsupdates für die Bausteine des Programms?
+- Lässt sich die Sicherung wirklich öffnen?
+
+```
+Prüfe, ob es für die Bausteine meines Projekts
+bekannte Sicherheitslücken gibt. Erkläre mir,
+welche für mein Programm wichtig sind.
+Aktualisiere nichts ohne mein Ja.
+```
+
+## Sauber abschalten
+
+Programme, die niemand mehr nutzt und niemand mehr pflegt, sind ein unnötiges Risiko.
+
+**Die Infoseite:**
+
+1. Zuerst den CNAME-Eintrag beim Domain-Anbieter löschen, den du in Lektion 5 angelegt hast. Bleibt er stehen, kann unter Umständen jemand anderes deine Adresse übernehmen.
+2. Im Repository unter **Settings** → **Pages** im Menü mit den drei Punkten **Unpublish site** wählen.
+3. Das Repository bleibt dabei öffentlich. Stell es auf privat oder lösche es, wenn du es nicht mehr brauchst.
+
+Was einmal öffentlich war, kann trotzdem noch in Suchmaschinen, Archiven oder Kopien auftauchen.
+
+**Die Wartezeit-Anzeige:**
+
+1. Autostart mit dem Skript aus Lektion 3 entfernen
+2. Firewall-Regeln wieder löschen lassen
+3. Programm und Netzplan-Eintrag entfernen
+
+## Die Checkliste vor jeder Veröffentlichung
+
+### Immer
+
+- [ ] Keine Patientendaten im Programm, im Projektordner und im Verlauf
+- [ ] Niemand kann Patientendaten eintippen, auch nicht in ein Freitextfeld
+- [ ] Keine medizinische Bewertung für einzelne Patienten
+- [ ] Kein Schreibzugriff auf PVS, Abrechnung oder Akte
+- [ ] Der letzte funktionierende Stand ist gesichert
+
+**Fehlt bei den ersten vier Punkten ein Haken: Stopp.** Echte Daten entfernst du und ersetzt sie durch erfundene. Lagen sie schon in einem öffentlichen Repository oder hat dein KI-Agent sie gelesen, sprich umgehend mit deinem Datenschutzbeauftragten, denn für Meldungen gelten kurze Fristen. In allen anderen Fällen holst du erst Fachleute dazu.
+
+Soll das Programm an **andere Praxen** gehen, lies vorher den Abschnitt zur [Weitergabe](/academy/vibecoding-grenzen/lektion-01#die-ausnahme-gilt-nur-für-die-eigene-praxis).
+
+### Zusätzlich im Praxisnetz
+
+- [ ] Läuft nicht auf dem PVS-Server
+- [ ] Startet nach einem Neustart von selbst
+- [ ] Nur der nötige Port ist freigegeben, die Firewall bleibt an
+- [ ] Aus Patienten-WLAN und Internet nicht erreichbar
+- [ ] Das Team weiß, was bei einem Ausfall zu tun ist
+
+### Zusätzlich im Internet
+
+- [ ] Keine Passwörter oder API-Schlüssel im Repository
+- [ ] Impressum und Datenschutzerklärung sind vorhanden und geprüft
+- [ ] HTTPS ist eingeschaltet
+- [ ] Einwilligungen für Teamfotos liegen vor
+- [ ] Am PC und am Handy getestet, alle Links funktionieren
+
+> **Aufgabe:** Übe den Ernstfall mit deiner Testseite. Bau absichtlich einen Fehler ein, veröffentliche ihn und lass den vorherigen Stand wiederherstellen. Schalte die Seite danach ab.
+
+## Was du gelernt hast
+
+- Du wählst die niedrigste Stufe, die für dein Programm reicht.
+- Du bringst ein Programm auf andere Geräte im Praxisnetz und hältst es dort am Laufen.
+- Du veröffentlichst eine Infoseite, ohne versehentlich Internes preiszugeben.
+- Du kannst Änderungen einspielen, Fehler zurücknehmen und Programme wieder abschalten.
+
+Bist du unsicher, ob etwas ins Netz gehört, dann lass es auf deinem Rechner und frag erst nach. Veröffentlichen kannst du auch morgen noch.
