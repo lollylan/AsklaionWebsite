@@ -1,77 +1,72 @@
 ---
-title: "Tokens & Kontextfenster"
+title: "Tokens und Kontextfenster"
 course: "grundwissen-ki"
 lesson_number: 3
-description: "Wie KI-Modelle Text verarbeiten, was Tokens kosten und warum das Kontextfenster die wichtigste Grenze ist."
+description: "Warum lange Chats schlechter werden, was Tokens kosten und wie du das Kontextfenster sinnvoll nutzt."
 video_url: ""
 ---
 
-# Tokens & Kontextfenster
-
-Bevor ein LLM deinen Text verarbeiten kann, muss es ihn in kleinere Einheiten zerlegen. Diese Einheiten heißen **Tokens** – und sie bestimmen, was ein Modell leisten kann und was es kostet.
+Vielleicht kennst du das: Der Chat lief lange gut, und plötzlich vergisst die KI, was du am Anfang gesagt hast. Der Grund dafür ist das Kontextfenster. Gemessen wird es in Tokens.
 
 ## Was sind Tokens?
 
-Ein Token ist **nicht immer ein ganzes Wort**. Je nach Sprache und Wortlänge kann ein Token ein Wort, ein Wortteil oder ein einzelnes Zeichen sein.
+Ein Sprachmodell liest keine Wörter, sondern Wortstücke, die **Tokens**. Häufige kurze Wörter sind oft ein einziges Token, lange Fachbegriffe zerfallen in viele:
 
-Beispiele mit medizinischen Begriffen:
-
-| Text | Tokens | Anzahl |
+| Text | Zerlegung | Tokens |
 |---|---|---|
-| Husten | `Husten` | 1 Token |
-| Blutdruck | `Blut` + `druck` | 2 Tokens |
-| Aortenklappeninsuffizienz | `A` + `orten` + `klappen` + `insuff` + `izienz` | 5 Tokens |
-| Ibuprofen 400mg | `Ib` + `uprofen` + ` 400` + `mg` | 4 Tokens |
+| Husten | `H` + `usten` | 2 |
+| Blutdruck | `Bl` + `ut` + `druck` | 3 |
+| Ibuprofen 400mg | `Ib` + `uprofen` + Leerzeichen + `400` + `mg` | 5 |
+| Aortenklappeninsuffizienz | `A` + `orten` + `kl` + `appen` + `ins` + `uff` + `izienz` | 7 |
 
-**Faustregel für deutsche Texte:** 1 Token entspricht etwa 3/4 eines Wortes. Ein typischer Arztbrief mit 500 Wörtern verbraucht also ca. 650–700 Tokens.
+Gemessen mit einem Tokenizer von OpenAI (o200k). Jede Modellfamilie zerlegt etwas anders.
 
-## Warum sind Tokens wichtig?
+**Faustregel für deutsche Fachtexte:** Rechne mit etwa **zwei Tokens pro Wort**. Ein Text mit 500 Wörtern hat also rund 1.000 Tokens. Die oft zitierte Regel „ein Token ist ein Dreiviertelwort“ gilt für Englisch.
 
-### Kosten
+## Warum dich das interessiert
 
-Die meisten KI-Anbieter rechnen pro Token ab – sowohl für deine Eingabe (Input) als auch für die Antwort (Output). Ein kurzer Prompt kostet weniger als ein langer. Eine ausführliche Antwort kostet mehr als eine knappe.
-
-### Geschwindigkeit
-
-Je mehr Tokens verarbeitet werden, desto länger dauert die Antwort. Kurze, präzise Eingaben führen zu schnelleren Ergebnissen.
+- **Kosten:** Im Abo merkst du Tokens als Nutzungslimit. Wer Modelle über eine Programmierschnittstelle (API) nutzt, zahlt pro Token, und zwar für Eingabe und Antwort. Antworten sind meist teurer.
+- **Tempo:** Lange Antworten dauern länger. „Antworte in fünf Sätzen“ spart Zeit.
+- **Gedächtnis:** Tokens begrenzen, wie viel das Modell auf einmal berücksichtigen kann.
 
 ## Das Kontextfenster
 
-Das **Kontextfenster** (englisch: Context Window) ist die maximale Menge an Tokens, die ein Modell **gleichzeitig verarbeiten** kann. Es ist wie der Schreibtisch des Modells – alles, was darauf liegt, kann es sehen. Was nicht drauf passt, existiert für das Modell nicht.
+Stell dir einen Schreibtisch vor. Alles, was darauf liegt, kann das Modell verwenden. Was nicht darauf liegt, ist für diese Antwort nicht da. Auf dem Tisch liegen:
 
-### Wie groß ist ein Kontextfenster?
+- deine aktuelle Frage
+- der bisherige Verlauf des Chats
+- hochgeladene Dateien und Suchergebnisse
+- Grundanweisungen, die du nicht siehst
+- die Antwort, während sie entsteht
 
-| Modell | Kontextfenster | Entspricht ungefähr |
+Die Tische sind schnell gewachsen:
+
+| Modell | Kontextfenster | Entspricht etwa |
 |---|---|---|
-| GPT-3 (2020) | 4.096 Tokens | 5 Seiten Text |
-| GPT-4o (2024) | 128.000 Tokens | Ein kurzes Fachbuch |
-| Claude (2025) | bis zu 1.000.000 Tokens | Mehrere Lehrbücher |
+| GPT-3 (2020) | 2.048 Tokens | 2 bis 3 Seiten |
+| GPT-4o (2024) | 128.000 Tokens | 160 Seiten |
+| Große Modelle heute | bis zu 1.000.000 Tokens | 1.250 Seiten |
 
-### Was zählt alles zum Kontext?
+Gerechnet mit 400 deutschen Wörtern pro Seite. Wie viel davon du bekommst, hängt auch von Programm und Abo ab.
 
-Alles, was das Modell gleichzeitig "sieht", belegt Platz im Kontextfenster:
+### Wenn der Tisch voll wird
 
-- **Dein Prompt** – die aktuelle Frage oder Anweisung
-- **Der bisherige Gesprächsverlauf** – alle vorherigen Nachrichten
-- **System-Anweisungen** – versteckte Instruktionen im Hintergrund
-- **Die Antwort des Modells** – auch die wird Token für Token generiert und belegt Platz
+Je nach Programm fallen alte Nachrichten weg oder werden zusammengefasst. Manche melden auch, dass der Chat zu lang ist. Typische Anzeichen:
 
-Das bedeutet: In einem langen Gespräch wird der verfügbare Platz für neue Inhalte immer kleiner.
+- Vorgaben vom Anfang werden nicht mehr beachtet.
+- Antworten widersprechen früheren Aussagen.
+- Einzelheiten aus langen Dokumenten fehlen.
 
-### Was passiert, wenn der Kontext voll ist?
+Auch auf einem großen Tisch geht manches unter. Aus fünf Leitlinien auf einmal eine bestimmte Fußnote zu finden, ist schwerer als aus einer.
 
-Wenn das Kontextfenster ausgeschöpft ist, gehen ältere Teile des Gesprächs verloren. Das kann dazu führen, dass:
+## Ein Beispiel
 
-- Frühere Anweisungen plötzlich ignoriert werden
-- Das Modell sich widerspricht
-- Wichtige Details aus dem Anfang des Gesprächs vergessen werden
+Eine Leitlinie mit 30 Seiten hat ungefähr 24.000 Tokens. Das passt heute bequem. Lädst du danach noch drei weitere hoch und stellst zwanzig Fragen zu verschiedenen Themen, werden die Antworten ungenauer, auch wenn formal noch Platz ist.
 
-### Praxisbeispiel
+> **Tipp:** Neues Thema, neuer Chat. Soll etwas mitkommen, dann bitte zum Schluss: „Fasse die wichtigsten Ergebnisse in zehn Stichpunkten zusammen.“ Diese Liste kopierst du in den neuen Chat.
 
-Du möchtest eine aktuelle DEGAM-Leitlinie (30 Seiten, ca. 40.000 Tokens) in ein LLM laden und Fragen dazu stellen. Das passt bei den meisten modernen Modellen problemlos ins Kontextfenster. Aber: Wenn du danach in demselben Chat noch drei weitere Leitlinien nachlädst und ein einstündiges Gespräch darüber führst, wird es irgendwann eng.
-
-**Tipp:** Bei Themenwechseln lieber einen neuen Chat starten, als ein endlos langes Gespräch zu führen. So nutzt du das Kontextfenster optimal.
+> **Aufgabe:** Öffne einen langen alten Chat ohne Patientenbezug und frage: „Welche Vorgaben habe ich dir am Anfang gegeben?“ Prüfe, ob die Antwort stimmt.
 
 ## Zusammenfassung
 
-Tokens sind die Grundeinheit, in der KI-Modelle Text verarbeiten. Sie bestimmen Kosten und Geschwindigkeit. Das Kontextfenster begrenzt, wie viel Text ein Modell gleichzeitig verarbeiten kann – inklusive Eingabe, Gesprächsverlauf und Antwort. Wer beides versteht, kann KI-Werkzeuge effizienter und kostenbewusster einsetzen.
+Tokens sind Wortstücke, im Deutschen etwa zwei pro Wort. Das Kontextfenster ist der Schreibtisch des Modells: groß, aber nicht unendlich, und Ordnung hilft. In der nächsten Lektion geht es darum, was du auf diesen Tisch legst.

@@ -1,165 +1,135 @@
 ---
-title: "Prompting: Die Kunst der richtigen Frage"
+title: "Gute Prompts schreiben"
 course: "grundwissen-ki"
 lesson_number: 4
-description: "Wie du durch gute Prompts bessere Ergebnisse bekommst – mit Praxisbeispielen, Beispiel-Outputs und dem Einfluss der Temperatur."
+description: "Vier Regeln für bessere Antworten, eigene Unterlagen als Grundlage und eine Übung, in der die KI heimlich etwas dazuerfindet."
 video_url: ""
 ---
 
-# Prompting: Die Kunst der richtigen Frage
+Ein **Prompt** ist deine Anweisung an die KI. Stell dir vor, du gibst einer neuen Kollegin am ersten Tag eine Aufgabe: Sie ist klug, kennt aber weder deine Praxis noch deine Patienten. Was sie wissen muss, musst du ihr sagen.
 
-Ein **Prompt** ist die Anweisung, die du einem KI-Modell gibst. Die Qualität deiner Eingabe bestimmt maßgeblich die Qualität der Antwort. In dieser Lektion lernst du die wichtigsten Techniken – mit konkreten Beispielen aus dem Praxisalltag.
+## Vier Regeln, die fast immer helfen
 
-## Grundregeln für gute Prompts
+### 1. Sag genau, was du willst
 
-### 1. Sei spezifisch
+- **Vage:** „Schreib etwas über Impfungen.“
+- **Genau:** „Schreib einen Aushang für das Wartezimmer: Grippeimpfung ab Oktober, ohne Termin, dienstags und donnerstags von 8 bis 10 Uhr.“
 
-Je genauer du formulierst, desto besser das Ergebnis.
+### 2. Sag, für wen und wofür
 
-> **Vage:** "Was hilft bei Rückenschmerzen?"
+```
+Erkläre einem 75-jährigen Patienten in 3 bis 4 einfachen Sätzen,
+warum er seinen Blutdruck regelmäßig messen soll.
+Sie-Form, keine Fachbegriffe.
+```
+
+<details>
+<summary>Mögliche Antwort anzeigen</summary>
+
+Ihr Blutdruck zeigt, wie stark Ihr Herz und Ihre Gefäße belastet sind. Ist er lange zu hoch, kann das dem Herzen, dem Gehirn und den Nieren schaden, auch wenn Sie nichts davon spüren. Wenn Sie regelmäßig messen und die Werte aufschreiben, können wir Ihre Behandlung besser anpassen. Bringen Sie die Liste einfach zum nächsten Termin mit.
+
+</details>
+
+Auf ein bloßes „Was ist Hypertonie?“ bekommst du dagegen einen Lexikonartikel. Die KI weiß ja nicht, für wen er sein soll.
+
+### 3. Sag, wie das Ergebnis aussehen soll
+
+„Als Tabelle mit den Spalten Aufgabe, Zuständig, Frist.“ Oder: „Höchstens 150 Wörter.“ Oder: „Nur Stichpunkte.“
+
+### 4. Zeig ein Beispiel
+
+Gefällt dir der Ton nicht, dann füge einen eigenen Text ein und schreib: „Schreib im selben Stil.“ Ein gutes Beispiel ersetzt drei Absätze Erklärung.
+
+> **Tipp:** Der erste Versuch muss nicht sitzen. „Kürzer.“ „Weniger förmlich.“ „Der zweite Absatz ist falsch, weil …“ So arbeitest du dich in wenigen Schritten zum Ergebnis.
+
+## Gib der KI deine Unterlagen
+
+Der wirksamste Trick kostet nichts: Lass die KI nicht aus dem Gedächtnis antworten, sondern aus einem Dokument, das du mitgibst. Lade zum Beispiel eine gültige Leitlinie als PDF hoch und schreib:
+
+```
+Beantworte meine Fragen nur anhand der angehängten Leitlinie.
+Nenne zu jeder Aussage die Seitenzahl und zitiere den Satz wörtlich.
+Steht etwas nicht darin, schreibe: „Steht nicht im Dokument.“
+
+Frage: Welche nicht-medikamentösen Maßnahmen werden empfohlen?
+```
+
+Mit Seitenzahl und Zitat prüfst du die Antwort in einer Minute. Ohne beides müsstest du das ganze Dokument lesen.
+
+## Übung: Was hat die KI erfunden?
+
+Der folgende Fall ist ausgedacht. Lies erst den Prompt, dann die Antwort, und such die Angaben, die **nicht** im Prompt standen.
+
+```
+Formuliere einen kurzen Überweisungsbrief an den Diabetologen für einen
+67-jährigen Patienten. Neu diagnostizierter Diabetes mellitus Typ 2,
+HbA1c 7,8 %, BMI 31, Metformin 500 mg 1-0-1 seit 4 Wochen.
+Vorerkrankungen: arterielle Hypertonie, Hyperurikämie.
+Struktur: Anamnese, Befunde, Diagnosen, Procedere.
+```
+
+> Sehr geehrte Kollegin, sehr geehrter Kollege,
 >
-> **Spezifisch:** "Welche evidenzbasierten nicht-medikamentösen Maßnahmen empfiehlt die aktuelle Nationale VersorgungsLeitlinie bei nicht-spezifischem Kreuzschmerz? Liste die 5 wichtigsten."
-
-### 2. Gib Kontext
-
-Sage dem Modell, wer du bist und wofür du das Ergebnis brauchst.
-
-> "Ich bin Hausarzt und brauche eine patientenverständliche Erklärung von Diabetes Typ 2 für einen 65-jährigen Patienten ohne medizinische Vorkenntnisse."
-
-Das liefert ein ganz anderes Ergebnis als einfach nur "Erkläre Diabetes."
-
-### 3. Definiere das Format
-
-Wenn du eine bestimmte Struktur brauchst, sage es explizit:
-
-> "Antworte als Tabelle mit den Spalten: Wirkstoff, Dosierung, häufigste Nebenwirkungen."
-
-### 4. Gib Beispiele (Few-Shot Prompting)
-
-Zeige dem Modell, wie das Ergebnis aussehen soll. Das nennt man **Few-Shot Prompting** – du gibst ein oder zwei Beispiele, und das Modell folgt dem Muster.
-
-## System-Prompts
-
-Viele KI-Tools erlauben sogenannte **System-Anweisungen** – Instruktionen, die im Hintergrund dauerhaft gelten. Damit kannst du das Verhalten des Modells grundsätzlich steuern:
-
-> *"Stell dir vor, du bist ein Hausarzt mit 20 Jahren Berufserfahrung in einer Gemeinschaftspraxis. Antworte immer praxisnah und evidenzbasiert."*
-
-Diese Anweisung wirkt auf alle folgenden Antworten im selben Chat. Du musst sie nicht bei jeder Frage wiederholen.
-
-## Praxisbeispiele mit Outputs
-
-### Beispiel 1: Arztbrief formulieren
-
-**Prompt:**
-> Formuliere einen kurzen Überweisungsbrief an den Diabetologen für einen 67-jährigen Patienten. Neu diagnostizierter Diabetes mellitus Typ 2, HbA1c 7,8%, BMI 31, Metformin 500mg 1-0-1 seit 4 Wochen begonnen. Vorerkrankungen: arterielle Hypertonie, Hyperurikämie. Struktur: Anamnese, Befunde, Diagnose, Procedere.
+> ich überweise Ihnen den o. g. Patienten zur diabetologischen Mitbehandlung.
+>
+> **Anamnese:** Der 67-jährige Patient stellte sich mit Polydipsie und Abgeschlagenheit vor. Im Routinelabor zeigte sich ein erhöhter Nüchternblutzucker. Vorbekannt sind eine arterielle Hypertonie (gut eingestellt unter Ramipril 5 mg) sowie eine Hyperurikämie.
+>
+> **Befunde:** HbA1c 7,8 %, Nüchternblutzucker 156 mg/dl, BMI 31 kg/m², RR 135/82 mmHg, Kreatinin 0,9 mg/dl, eGFR über 90 ml/min.
+>
+> **Diagnosen:** Diabetes mellitus Typ 2 (Erstdiagnose), Adipositas Grad I.
+>
+> **Procedere:** Seit 4 Wochen Metformin 500 mg 1-0-1, Ernährungsberatung empfohlen. Ich bitte um Mitbeurteilung hinsichtlich Therapieeskalation und Schulung.
 
 <details>
-<summary>Beispiel-Output anzeigen</summary>
+<summary>Auflösung anzeigen</summary>
 
-**Überweisungsbrief**
+**Frei erfunden sind:**
 
-*Sehr geehrte Kollegin, sehr geehrter Kollege,*
+- Polydipsie und Abgeschlagenheit
+- Routinelabor und Nüchternblutzucker 156 mg/dl
+- Ramipril 5 mg und „gut eingestellt“
+- Blutdruck, Kreatinin und eGFR
+- die Empfehlung zur Ernährungsberatung
 
-*ich überweise Ihnen den o.g. Patienten zur diabetologischen Mitbehandlung.*
+**Außerdem fehlt etwas:** Hypertonie und Hyperurikämie stehen nicht bei den Diagnosen. Die Adipositas hat die KI dagegen aus dem BMI abgeleitet. Das ist naheliegend, war aber nicht vorgegeben.
 
-**Anamnese:**
-*Der 67-jährige Patient stellte sich mit Polydipsie und Abgeschlagenheit vor. Im Routinelabor zeigte sich ein erhöhter Nüchtern-BZ. Vorbekannt sind eine arterielle Hypertonie (gut eingestellt unter Ramipril 5mg) sowie eine Hyperurikämie.*
-
-**Befunde:**
-*HbA1c 7,8%, Nüchtern-BZ 156 mg/dl, BMI 31 kg/m², RR 135/82 mmHg, Kreatinin 0,9 mg/dl, eGFR >90 ml/min.*
-
-**Diagnose:**
-*Diabetes mellitus Typ 2 (Erstdiagnose), Adipositas Grad I*
-
-**Procedere:**
-*Seit 4 Wochen Metformin 500mg 1-0-1, Ernährungsberatung empfohlen. Ich bitte um Mitbeurteilung bezüglich der weiteren Therapieeskalation und Schulung.*
-
-*Mit freundlichen kollegialen Grüßen*
+Alles klingt plausibel, genau deshalb überliest man es. Ein erfundener Kreatininwert im Überweisungsbrief ist aber kein Schönheitsfehler, zumal unter Metformin.
 
 </details>
 
-### Beispiel 2: Patienteninformation erstellen
+So wird der Prompt sicherer:
 
-**Prompt:**
-> Erstelle eine patientenverständliche Erklärung zu Bluthochdruck für einen 55-jährigen Patienten ohne medizinische Vorkenntnisse. Maximal 200 Wörter, einfache Sprache, keine Fachbegriffe. Duzen.
+```
+Verwende ausschließlich meine Angaben. Ergänze keine Symptome, Werte,
+Medikamente oder Empfehlungen. Wo etwas fehlt, schreibe [bitte ergänzen].
+Liste am Ende auf, was du aus meinen Angaben abgeleitet hast.
+```
 
-<details>
-<summary>Beispiel-Output anzeigen</summary>
+Das senkt das Risiko deutlich, beseitigt es aber nicht. Gegenlesen musst du trotzdem.
 
-**Was ist Bluthochdruck?**
+## Vorsicht bei Fragen, die die Antwort schon enthalten
 
-*Dein Herz pumpt Blut durch deinen Körper. Dabei entsteht Druck auf die Wände deiner Blutgefäße – ähnlich wie der Wasserdruck in einem Gartenschlauch. Wenn dieser Druck dauerhaft zu hoch ist, spricht man von Bluthochdruck.*
+Sprachmodelle neigen dazu, dir zuzustimmen. „Das ist doch bestimmt eine Interkostalneuralgie, oder?“ lädt zum Nicken ein. Frag lieber offen und verlange Widerspruch:
 
-*Das Tückische: Du merkst davon meist nichts. Es tut nicht weh und du fühlst dich oft völlig normal. Aber über Jahre hinweg schädigt der hohe Druck deine Gefäße, dein Herz und deine Nieren. Das Risiko für Herzinfarkt und Schlaganfall steigt deutlich.*
+```
+Was spricht für diese Vermutung, was dagegen?
+Welche gefährlichen Ursachen darf man nicht übersehen?
+```
 
-*Die gute Nachricht: Du kannst viel selbst tun. Regelmäßige Bewegung, weniger Salz, ein gesundes Gewicht und Stressabbau senken den Blutdruck oft schon spürbar. Wenn das allein nicht reicht, helfen Medikamente – die meisten sind gut verträglich und seit Jahrzehnten erprobt.*
+Zum Lernen an ausgedachten Fällen ist das hervorragend. Für echte Diagnosen ist ein Chatbot nicht zugelassen.
 
-*Wichtig: Nimm die Medikamente regelmäßig ein, auch wenn du dich gut fühlst. Und miss deinen Blutdruck ab und zu zu Hause – das hilft uns, die Behandlung optimal anzupassen.*
+## Dauerhafte Anweisungen
 
-</details>
+Was immer gelten soll, musst du nicht jedes Mal tippen. Die meisten Programme haben dafür ein Feld in den Einstellungen oder sogenannte Projekte:
 
-### Beispiel 3: Schlechter vs. guter Prompt
+```
+Ich arbeite in einer Hausarztpraxis. Antworte auf Deutsch und knapp.
+Sag offen, wenn du etwas nicht sicher weißt.
+Kennzeichne Annahmen als Annahmen.
+```
 
-**Schlechter Prompt:**
-> Was ist Hypertonie?
-
-<details>
-<summary>Typischer Output bei vagem Prompt anzeigen</summary>
-
-*Hypertonie, auch Bluthochdruck genannt, ist eine chronische Erkrankung des Herz-Kreislauf-Systems, bei der der arterielle Blutdruck dauerhaft erhöht ist. Die WHO definiert Hypertonie als systolische Werte ab 140 mmHg und/oder diastolische Werte ab 90 mmHg. Man unterscheidet primäre (essentielle) und sekundäre Hypertonie ...*
-
-*(Das Modell weiß nicht, für wen der Text ist, und produziert einen generischen Wikipedia-artigen Artikel.)*
-
-</details>
-
-**Guter Prompt:**
-> Erkläre einem 75-jährigen Patienten mit leichter kognitiver Einschränkung in 3–4 einfachen Sätzen, warum er seinen Blutdruck regelmäßig messen soll. Verwende die Sie-Form, keine Fachbegriffe.
-
-<details>
-<summary>Typischer Output bei gutem Prompt anzeigen</summary>
-
-*Ihr Blutdruck zeigt an, wie stark Ihr Herz arbeiten muss. Wenn der Druck zu hoch ist, schadet das auf Dauer Ihrem Herzen und Ihren Gefäßen. Das Messen dauert nur eine Minute und hilft mir, Ihre Medikamente richtig einzustellen. Messen Sie bitte morgens und abends und schreiben Sie die Werte auf – so können wir in der nächsten Sprechstunde gemeinsam darauf schauen.*
-
-</details>
-
-## Temperatur: Wie "kreativ" soll das Modell antworten?
-
-Die **Temperatur** ist eine Einstellung, die steuert, wie vorhersagbar oder kreativ das Modell antwortet. Die Skala reicht von 0 (sehr deterministisch) bis 1 (sehr kreativ).
-
-| Temperatur | Verhalten | Geeignet für |
-|---|---|---|
-| 0.0 – 0.3 | Sehr vorhersagbar, immer ähnliche Antworten | Medizinische Fakten, Arztbriefe, Leitlinien-Zusammenfassungen |
-| 0.4 – 0.6 | Ausgewogen | Allgemeine Texte, Patienteninformationen |
-| 0.7 – 1.0 | Kreativ, variabel, überraschender | Brainstorming, kreative Formulierungen |
-
-### Vergleich: Gleicher Prompt, verschiedene Temperaturen
-
-**Prompt:** "Nenne drei Differentialdiagnosen bei akutem Thoraxschmerz in der Hausarztpraxis."
-
-<details>
-<summary>Temperatur 0.1 – Antwort anzeigen</summary>
-
-*1. Akutes Koronarsyndrom (ACS)*
-*2. Muskuloskelettale Ursache (z.B. BWS-Blockierung, Interkostalneuralgie)*
-*3. Gastroösophageale Refluxkrankheit (GERD)*
-
-*(Bei niedriger Temperatur: Immer dieselben drei häufigsten Diagnosen, strukturiert und vorhersagbar. Ideal, wenn du faktenbasierte Antworten brauchst.)*
-
-</details>
-
-<details>
-<summary>Temperatur 0.8 – Antwort anzeigen</summary>
-
-*1. Interkostalneuralgie – oft durch Fehlhaltung oder Husten ausgelöst, stechender, atemabhängiger Schmerz*
-*2. Akutes Koronarsyndrom – retrosternaler Druck mit möglicher Ausstrahlung, Warnsignale: Dyspnoe, Übelkeit, Kaltschweißigkeit*
-*3. Herpes Zoster (Prodromalstadium) – einseitiger brennender Schmerz, der dem typischen Exanthem Tage vorausgehen kann*
-
-*(Bei hoher Temperatur: Andere Reihenfolge, ausführlichere Beschreibungen, auch weniger naheliegende Diagnosen wie Herpes Zoster. Interessant zum Brainstormen, aber weniger konsistent.)*
-
-</details>
-
-**Empfehlung für den Praxisalltag:** Bei medizinischen Inhalten, Arztbriefen und Fakten lieber niedrige Temperatur verwenden. Kreativere Einstellungen sind sinnvoll, wenn du z.B. verschiedene Formulierungen für eine Patienteninformation ausprobieren möchtest.
+> **Gut zu wissen:** Manchmal liest man von der „Temperatur“, einem Regler für den Zufall in der Antwort. In üblichen Chatprogrammen findest du ihn meist nicht, und manche neuen Modelle nehmen ihn gar nicht mehr an. Eine niedrige Temperatur macht Antworten gleichförmiger, aber nicht richtiger.
 
 ## Zusammenfassung
 
-Gutes Prompting ist eine Kernkompetenz im Umgang mit KI. Mit spezifischen, kontextreichen Eingaben und klaren Formatvorgaben bekommst du deutlich bessere Ergebnisse. System-Prompts helfen, das Modell dauerhaft auf deinen Arbeitskontext auszurichten. Und die Temperatur bestimmt, ob das Modell faktenorientiert oder kreativ antwortet – für medizinische Inhalte gilt: lieber niedrig.
+Sag, was du willst, für wen und in welcher Form, und zeig ein Beispiel. Gib Unterlagen mit, statt auf das Gedächtnis der KI zu bauen, und verbiete ihr das Ergänzen. Mehr Techniken lernst du im Kurs [Effektives Prompting](/academy/effektives-prompting). Warum die KI überhaupt Dinge erfindet, klärt die nächste Lektion.

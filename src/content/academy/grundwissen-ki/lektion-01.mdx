@@ -2,70 +2,60 @@
 title: "Was ist Künstliche Intelligenz?"
 course: "grundwissen-ki"
 lesson_number: 1
-description: "Ein fundierter Einstieg: Was KI wirklich ist, wie sie sich von klassischer Software unterscheidet und wo sie in der Medizin bereits zum Einsatz kommt."
+description: "Was KI von klassischer Software unterscheidet, welche Begriffe du kennen solltest und wo sie in der Medizin schon arbeitet."
 video_url: ""
 ---
 
-# Was ist Künstliche Intelligenz?
+„Künstliche Intelligenz“ steht heute auf fast jedem Produkt. Diese Lektion sortiert die Begriffe, damit du einschätzen kannst, was dahintersteckt. Unbekannte Wörter kannst du jederzeit im [KI-Wörterbuch](/academy/woerterbuch) nachschlagen.
 
-Der Begriff "Künstliche Intelligenz" ist überall – in den Nachrichten, in Fachzeitschriften, auf Kongressen. Doch was genau verbirgt sich dahinter? In dieser Lektion klären wir die Grundlagen, bevor wir in den folgenden Lektionen tiefer einsteigen.
+## Klassische Software und KI
 
-## Klassische Software vs. KI
+**Klassische Software** folgt Regeln, die ein Mensch geschrieben hat. Der Interaktionscheck in deinem Praxisverwaltungssystem (PVS) vergleicht zwei Wirkstoffe mit einer Datenbank. Steht dort ein Eintrag, kommt eine Warnung. Gleiche Eingabe, gleiches Ergebnis.
 
-Um KI zu verstehen, hilft ein Vergleich mit herkömmlicher Software:
-
-**Klassische Software** arbeitet nach festen Regeln, die ein Programmierer geschrieben hat. Dein Praxisverwaltungssystem prüft Medikamenten-Interaktionen anhand einer Datenbank – es folgt einer klaren Wenn-Dann-Logik. Ändert sich etwas, muss ein Mensch die Regeln anpassen.
-
-**Künstliche Intelligenz** lernt Muster aus Daten. Statt fester Regeln analysiert sie große Datenmengen und erkennt Zusammenhänge eigenständig. Ein KI-System zur Hautkrebs-Erkennung wurde nicht programmiert mit "wenn Asymmetrie und dunkle Farbe, dann Melanom" – es hat Hunderttausende Bilder gesehen und die Unterscheidungsmerkmale selbst gelernt.
+**KI** lernt Muster aus Beispielen. Einem System zur Hautkrebserkennung hat niemand einprogrammiert: „Wenn asymmetrisch und dunkel, dann Melanom.“ Es hat sehr viele Bilder mit bekannter Diagnose gesehen und die Unterschiede daraus selbst abgeleitet.
 
 | | Klassische Software | KI |
 |---|---|---|
-| Funktionsweise | Feste Regeln | Lernt aus Daten |
-| Anpassung | Programmierer ändert Code | Neues Training mit neuen Daten |
-| Beispiel in der Praxis | Interaktionscheck in der PVS | Spracherkennung für Arztbriefe |
-| Stärke | Zuverlässig bei klaren Regeln | Flexibel bei unstrukturierten Daten |
+| Arbeitsweise | Feste Regeln | Aus Daten gelernte Muster |
+| Änderung | Mensch passt die Regel an | Neues Training oder andere Anweisung |
+| Beispiel | Interaktionscheck im PVS | Spracherkennung beim Diktat |
+| Stärke | Zuverlässig und nachvollziehbar | Kommt mit Sprache, Bildern und Unordnung zurecht |
+| Schwäche | Scheitert an allem Unvorhergesehenen | Kann falschliegen, ohne es zu merken |
 
-## Arten von KI
+Die letzte Zeile ist die wichtigste. Sie begleitet dich durch den ganzen Kurs.
 
-Nicht jede KI ist gleich. Es gibt verschiedene Kategorien, die man kennen sollte:
+## Begriffe, die oft durcheinandergehen
 
-### Schwache KI (Narrow AI)
+**Wie viel kann sie?** Alle heutigen Systeme lösen begrenzte Aufgaben, manche sehr eng umrissene, manche erstaunlich breite. Eine KI, die jede geistige Aufgabe so gut wie ein Mensch löst, heißt AGI (Artificial General Intelligence). Ob und wann es sie gibt, ist umstritten.
 
-Spezialisiert auf **eine bestimmte Aufgabe**. Das ist der Großteil dessen, was heute existiert:
+**Was macht sie?** Das ist eine andere Frage, und im Alltag die nützlichere:
 
-- Bilderkennung in der Dermatoskopie
-- Sprachassistenten wie Siri oder Alexa
-- EKG-Analyse-Software
-- Übersetzungstools wie DeepL
+- **Erkennende KI** ordnet ein: Ist auf dem EKG Vorhofflimmern zu sehen? Welches Wort wurde diktiert?
+- **Generative KI** erzeugt Neues: Texte, Bilder, Musik, Videos oder Programmcode.
 
-Eine schwache KI, die Hautveränderungen erkennt, kann keine Arztbriefe schreiben. Sie ist Spezialist, nicht Generalist.
+ChatGPT, Claude und Gemini gehören zur generativen KI. Dahinter steckt jeweils ein großes Sprachmodell. Bilder und Musik entstehen oft mit anderen Modellarten. Wie das praktisch geht, zeigt der Kurs [Bilder, Videos und Musik lokal erzeugen](/academy/lokale-assets-comfyui).
 
-### Starke KI (AGI – Artificial General Intelligence)
+## Wo KI in der Medizin schon arbeitet
 
-Eine hypothetische KI, die **jede intellektuelle Aufgabe** so gut wie ein Mensch lösen könnte. Das existiert heute noch nicht, auch wenn manche Schlagzeilen anderes vermuten lassen. Aktuelle Modelle wie ChatGPT oder Claude sind trotz ihrer beeindruckenden Fähigkeiten keine starke KI – sie haben kein echtes Verständnis der Welt.
+- **Dokumentation:** Spracherkennung schreibt Diktate mit, neuere Systeme fassen auch Gespräche zusammen.
+- **Bildgebung:** Auffälligkeiten auf Röntgenbildern, CTs und Hautaufnahmen werden markiert.
+- **Funktionsdiagnostik:** EKG-Geräte schlagen Befunde vor.
+- **Forschung:** KI hilft bei der Suche nach neuen Wirkstoffen.
+- **Büroarbeit:** Generative KI formuliert Aushänge, Patienteninformationen und E-Mails.
 
-### Generative KI
+Programme, die für einzelne Patienten bewerten oder Diagnosen vorschlagen, sind in der Regel Medizinprodukte und brauchen eine Zulassung. Ein allgemeiner Chatbot hat sie nicht.
 
-Die Form von KI, die seit 2022 für Aufsehen sorgt. Generative Modelle **erstellen neue Inhalte**: Texte, Bilder, Code, Musik. Wenn du mit ChatGPT oder Claude sprichst, nutzt du generative KI. Diese Modelle basieren auf sogenannten Large Language Models – dazu mehr in der nächsten Lektion.
+## Was du von Anfang an wissen solltest
 
-## Wo KI in der Medizin bereits im Einsatz ist
+- **Die Verantwortung bleibt bei dir.** KI liefert Entwürfe und Hinweise, keine ärztlichen Entscheidungen.
+- **Gut formuliert heißt nicht richtig.** Sprachmodelle klingen auch dann sicher, wenn sie irren. Dazu mehr in [Lektion 5](/academy/grundwissen-ki/lektion-05).
 
-KI ist kein Zukunftsthema mehr – sie ist in vielen medizinischen Bereichen angekommen:
+> **Achtung:** Patientendaten gehören nicht in ChatGPT, Claude oder andere normale Chat-Zugänge. Erlaubt sein kann das nur mit geprüften Lösungen: mit Vertrag zur Auftragsverarbeitung, Verpflichtung auf die Schweigepflicht (§ 203 StGB) und den Vorgaben für Cloud-Dienste (§ 393 SGB V). Auch lokale KI im Praxisnetz ist ein Weg, muss aber ebenfalls sicher eingerichtet sein.
 
-- **Dokumentation:** Spracherkennung wandelt diktierte Arztbriefe in strukturierten Text um
-- **Bildgebung:** KI-gestützte Auswertung von Röntgenbildern, CTs und Dermatoskopie-Aufnahmen
-- **Symptom-Checker:** Apps wie Ada Health nutzen KI für die Ersteinschätzung von Symptomen
-- **Arzneimittel:** KI beschleunigt die Wirkstoffentwicklung und erkennt Interaktionsmuster
-- **Praxisalltag:** Generative KI hilft beim Formulieren von Arztbriefen, Patienteninformationen oder beim Zusammenfassen von Leitlinien
+Name und Geburtsdatum wegzulassen reicht oft nicht. Seltene Diagnose, Alter und Ort zusammen können eine Person verraten. Was erlaubt ist, erklärt der Kurs [Sichere KI im Praxisteam](/academy/sichere-ki-team).
 
-## Was KI nicht ist
-
-Gerade im medizinischen Kontext ist es wichtig, KI richtig einzuordnen:
-
-- **Kein Ersatz für ärztliche Entscheidungen.** KI kann unterstützen, aber die Verantwortung bleibt bei dir.
-- **Kein "denkendes" System.** Aktuelle KI verarbeitet Muster – sie versteht nicht, was sie tut.
-- **Kein Zugang zu Patientendaten.** Cloud-basierte KI-Systeme wie ChatGPT oder Claude sind grundsätzlich **nicht DSGVO-konform** für die Verarbeitung von Patientendaten. Du darfst dort keine personenbezogenen Gesundheitsdaten eingeben. Der Einsatz spezialisierter KI-Systeme mit Patientendaten braucht eine eigene rechtliche und technische Prüfung. Mehr dazu: [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01). Eine interessante Alternative sind **lokale KI-Modelle**, die ausschließlich im Praxisnetzwerk betrieben werden – hier verlassen die Daten die Praxis nie.
+> **Aufgabe:** Geh in Gedanken durch deinen letzten Arbeitstag. Welche drei Aufgaben hatten mit Sprache oder Unordnung zu tun, aber nicht mit einem bestimmten Patienten? Das sind gute Kandidaten für deine ersten Versuche.
 
 ## Zusammenfassung
 
-KI unterscheidet sich grundlegend von klassischer Software: Sie lernt aus Daten statt festen Regeln zu folgen. In der Medizin ist sie bereits in vielen Bereichen angekommen – von der Bilderkennung bis zur Dokumentation. Die generative KI, die hinter ChatGPT und Claude steckt, basiert auf einer Technologie namens Large Language Models. Genau darum geht es in der nächsten Lektion.
+Klassische Software folgt Regeln, KI folgt gelernten Mustern. Das macht sie flexibel, aber nie ganz verlässlich. In der nächsten Lektion schauen wir in das hinein, was ChatGPT und Claude antreibt.
