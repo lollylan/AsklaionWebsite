@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WoerterbuchSuche from '../../components/WoerterbuchSuche.astro';
+import { kapitel, anzahlEintraege, STAND } from '../../data/woerterbuch';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const kurse = await getCollection('academyCourses');
+const kursTitel = new Map(kurse.map(k => [k.data.slug, k.data.title]));
+
+function linkText(pfad: string) {
+  const [slug, lektion] = pfad.split('/');
+  const titel = kursTitel.get(slug);
+  if (!titel) throw new Error(`Wörterbuch: Kurs „${slug}“ gibt es nicht`);
+  return lektion ? `${titel}, Lektion ${Number(lektion.replace('lektion-', ''))}` : titel;
+}
+---
+
+<BaseLayout title="KI-Wörterbuch" description={`${anzahlEintraege} Begriffe zu KI, Praxis-IT, Datenschutz und Chat-Sprache, einfach erklärt und durchsuchbar.`} variant="academy">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <nav class="mb-6 text-sm text-text-secondary" aria-label="Brotkrumen">
+      <a href={`${base}academy`} class="hover:text-academy-accent transition-colors">Akademie</a>
+      <span class="mx-2">/</span>
+      <span>KI-Wörterbuch</span>
+    </nav>
+
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold text-text-primary mb-3">KI-Wörterbuch</h1>
+      <p class="text-text-secondary max-w-[65ch]">
+        {anzahlEintraege} Einträge zu KI, Praxis-IT, Datenschutz und Chat-Sprache, erklärt ohne Fachchinesisch.
+      </p>
+    </header>
+
+    <div class="wb-leiste">
+      <WoerterbuchSuche id="wb-eingabe" />
+      <p id="wb-status" class="wb-status" role="status"></p>
+    </div>
+
+    <section id="wb-treffer" hidden aria-label="Suchergebnisse">
+      <dl class="wb-liste"></dl>
+      <div id="wb-leer" hidden class="py-10">
+        <p class="text-text-primary font-medium">Dazu gibt es noch keinen Eintrag.</p>
+        <p class="text-text-secondary mt-1 mb-4">Versuche eine andere Schreibweise oder nur den Wortanfang.</p>
+        <button type="button" id="wb-zurueck" class="wb-knopf">Alle Begriffe zeigen</button>
+      </div>
+    </section>
+
+    <div id="wb-alle">
+      <nav aria-label="Kapitel" class="wb-kapitel">
+        <ul>
+          {kapitel.map(k => <li><a href={`#${k.id}`}>{k.kurz}</a></li>)}
+        </ul>
+      </nav>
+
+      {kapitel.map(k => (
+        <section id={k.id} class="wb-abschnitt" aria-labelledby={`${k.id}-titel`}>
+          <h2 id={`${k.id}-titel`} class="text-xl font-bold text-text-primary">{k.titel}</h2>
+          <p class="text-sm text-text-secondary mt-1 mb-3">{k.einleitung}</p>
+          <dl class="wb-liste">
+            {k.eintraege.map(([begriff, langform, erklaerung, link]) => (
+              <div class="wb-eintrag" data-begriff={begriff} data-langform={langform}>
+                <dt class:list={{ 'wb-emoji': k.id === 'emojis' }}>{begriff}</dt>
+                <dd>
+                  {langform && <span class="wb-langform">{langform}</span>}
+                  <span class="wb-erklaerung">{erklaerung}</span>
+                  {link && <a class="wb-kurs" href={`${base}academy/${link}`}>Mehr im Kurs: {linkText(link)}</a>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+
+    <p class="mt-12 text-text-primary">Danke an Ulrich für diesen Beitrag.</p>
+    <p class="mt-2 text-sm text-text-secondary max-w-[65ch]">
+      Stand {STAND}. Die Erklärungen sind bewusst vereinfacht und ersetzen keine rechtliche Beratung.
+    </p>
+  </div>
+
+  <script>
+    const eingabe = document.getElementById('wb-eingabe') as HTMLInputElement;
+    const status = document.getElementById('wb-status')!;
+    const alle = document.getElementById('wb-alle')!;
+    const treffer = document.getElementById('wb-treffer')!;
+    const liste = treffer.querySelector('dl')!;
+    const leer = document.getElementById('wb-leer')!;
+
+    const klein = (s: string) => s.toLowerCase().replace(/ß/g, 'ss');
+    // Ohne Umlautpunkte und einmal ausgeschrieben, damit „Schlussel“ und „Schluessel“ beide finden
+    const schlicht = (s: string) => klein(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const lang = (s: string) => klein(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue');
+    const worte = (s: string) => ` ${s.replace(/[^a-z0-9]+/g, ' ').trim()} `;
+    const kompakt = (s: string) => s.replace(/[^a-z0-9]+/g, '');
+    const beide = (s: string) => worte(schlicht(s)) + worte(lang(s));
+
+    const eintraege = [...alle.querySelectorAll<HTMLElement>('.wb-eintrag')].map(el => {
+      const begriff = el.dataset.begriff!;
+      const namen = begriff.split(', ');
+      return {
+        el,
+        roh: klein(begriff),
+        kurz: namen.flatMap(n => [kompakt(schlicht(n)), kompakt(lang(n))]).filter(Boolean),
+        begriff: beide(begriff),
+        langform: beide(el.dataset.langform!),
+        text: beide(el.querySelector('.wb-erklaerung')!.textContent!),
+      };
+    });
+
+    /** Kleinere Zahl = besserer Treffer, 0 = kein Treffer */
+    function rang(e: (typeof eintraege)[number], frage: string) {
+      const q = schlicht(frage);
+      const k = kompakt(q);
+      if (!k) return e.roh.includes(klein(frage)) ? 1 : 0; // reine Zeichen wie ;-) oder Emojis
+      const w = worte(q).trimEnd();
+      if (e.kurz.includes(k)) return 1;
+      if (e.kurz.some(n => n.startsWith(k))) return 2;
+      if (e.begriff.includes(w)) return 3;
+      if (e.langform.includes(w)) return 4;
+      if (k.length >= 3 && e.kurz.some(n => n.includes(k))) return 5;
+      if (e.text.includes(w)) return 6;
+      if (k.length >= 4 && (e.langform + e.text).includes(w.trim())) return 7;
+      return 0;
+    }
+
+    function suchen() {
+      const frage = eingabe.value.trim();
+      const url = new URL(location.href);
+      if (frage) url.searchParams.set('q', frage);
+      else url.searchParams.delete('q');
+      history.replaceState(history.state, '', url);
+
+      alle.hidden = !!frage;
+      treffer.hidden = !frage;
+      if (!frage) {
+        status.textContent = '';
+        liste.replaceChildren();
+        return;
+      }
+      const gefunden = eintraege
+        .map(e => ({ el: e.el, r: rang(e, frage) }))
+        .filter(t => t.r > 0)
+        .sort((a, b) => a.r - b.r);
+      liste.replaceChildren(...gefunden.map(t => t.el.cloneNode(true)));
+      leer.hidden = gefunden.length > 0;
+      status.textContent = gefunden.length === 1 ? '1 Treffer' : `${gefunden.length} Treffer`;
+    }
+
+    eingabe.addEventListener('input', () => {
+      suchen();
+      // Beim Tippen weiter unten auf der Seite die Treffer ab dem Anfang zeigen
+      const oben = document.querySelector('.wb-leiste')!.parentElement!.offsetTop;
+      if (window.scrollY > oben + 200) window.scrollTo({ top: oben });
+    });
+    eingabe.form!.addEventListener('submit', ev => {
+      ev.preventDefault();
+      eingabe.blur();
+    });
+    document.getElementById('wb-zurueck')!.addEventListener('click', () => {
+      eingabe.value = '';
+      suchen();
+      eingabe.focus();
+    });
+
+    const start = new URLSearchParams(location.search).get('q');
+    if (start) eingabe.value = start;
+    if (eingabe.value) suchen();
+  </script>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+/**
+ * Suchfeld für das KI-Wörterbuch. Führt per GET auf die Wörterbuchseite,
+ * dort filtert dasselbe Feld live.
+ */
+interface Props {
+  id: string;
+  platzhalter?: string;
+}
+const { id, platzhalter = 'Begriff suchen, z. B. Token oder KIM' } = Astro.props;
+---
+
+<form role="search" action={`${import.meta.env.BASE_URL}academy/woerterbuch/`} method="get" class="wb-suche">
+  <label for={id} class="sr-only">Begriff im KI-Wörterbuch suchen</label>
+  <svg class="wb-suche__lupe" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+  </svg>
+  <input id={id} type="search" name="q" placeholder={platzhalter} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+</form>

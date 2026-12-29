@@ -35,13 +35,16 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 <BaseLayout title={`${title} – ${courseTitle}`} description={description} variant="academy">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <!-- Breadcrumb -->
-    <nav class="mb-6 text-sm text-text-muted">
-      <a href={`${base}academy`} class="hover:text-academy-accent transition-colors">Akademie</a>
-      <span class="mx-2">/</span>
-      <a href={`${base}academy/${courseSlug}`} class="hover:text-academy-accent transition-colors">{courseTitle}</a>
-      <span class="mx-2">/</span>
-      <span class="text-text-secondary">Lektion {lessonNumber}</span>
-    </nav>
+    <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm">
+      <nav class="text-text-muted">
+        <a href={`${base}academy`} class="hover:text-academy-accent transition-colors">Akademie</a>
+        <span class="mx-2">/</span>
+        <a href={`${base}academy/${courseSlug}`} class="hover:text-academy-accent transition-colors">{courseTitle}</a>
+        <span class="mx-2">/</span>
+        <span class="text-text-secondary">Lektion {lessonNumber}</span>
+      </nav>
+      <a href={`${base}academy/woerterbuch`} class="wb-kurs">KI-Wörterbuch</a>
+    </div>
 
     <!-- Header -->
     <header class="mb-8">

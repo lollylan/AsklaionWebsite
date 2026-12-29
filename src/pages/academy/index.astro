@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AcademyRoadmap from '../../components/AcademyRoadmap.tsx';
+import WoerterbuchSuche from '../../components/WoerterbuchSuche.astro';
 import { getCollection } from 'astro:content';
 
 const courseEntries = await getCollection('academyCourses');
@@ -47,6 +48,14 @@ Asklaion Akademie
         Lerne Vibecoding und KI-Grundlagen – Schritt für Schritt zum eigenen Programm.
       </p>
       <p class="text-xs text-text-muted mt-2">Dein Fortschritt wird lokal in deinem Browser gespeichert</p>
+
+      <!-- KI-Wörterbuch: Suche führt auf die Wörterbuchseite -->
+      <div class="max-w-md mx-auto mt-8 text-left">
+        <WoerterbuchSuche id="wb-start" platzhalter="Begriff nachschlagen, z. B. Token" />
+        <p class="mt-2 text-sm text-center text-text-secondary">
+          Unklares Wort? <a class="wb-kurs" href={`${import.meta.env.BASE_URL}academy/woerterbuch`}>Zum KI-Wörterbuch</a>
+        </p>
+      </div>
     </div>
 
     <!-- Roadmap -->

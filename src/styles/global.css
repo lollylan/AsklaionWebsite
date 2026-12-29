@@ -231,3 +231,163 @@
   line-height: 1.55;
   color: var(--color-text-muted);
 }
+
+/* KI-Wörterbuch */
+.wb-suche {
+  position: relative;
+}
+.wb-suche__lupe {
+  position: absolute;
+  left: 0.875rem;
+  top: 50%;
+  width: 1.125rem;
+  height: 1.125rem;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+.wb-suche input {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.875rem 0 2.625rem;
+  font-size: 1rem;
+  color: var(--color-text-primary);
+  caret-color: var(--color-academy-accent);
+  background: var(--color-dark-card);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 0.5rem;
+  transition: border-color 150ms;
+}
+.wb-suche input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+.wb-suche input:hover {
+  border-color: var(--color-text-secondary);
+}
+.wb-suche input:focus-visible,
+.wb-kapitel a:focus-visible,
+.wb-kurs:focus-visible,
+.wb-knopf:focus-visible {
+  outline: 2px solid var(--color-academy-accent);
+  outline-offset: 2px;
+}
+.wb-leiste {
+  position: sticky;
+  top: 4rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-inline: -0.5rem;
+  padding: 0.75rem 0.5rem;
+  background: var(--color-dark-base);
+  border-radius: 0 0 0.75rem 0.75rem;
+}
+.wb-leiste .wb-suche {
+  flex: 1;
+}
+.wb-status {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+}
+.wb-status:empty {
+  display: none;
+}
+.wb-kapitel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+}
+.wb-kapitel a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-dark-border);
+  text-underline-offset: 0.3em;
+}
+.wb-kapitel a:hover {
+  color: var(--color-text-primary);
+  text-decoration-color: var(--color-academy-accent);
+}
+.wb-abschnitt {
+  margin-top: 3rem;
+  scroll-margin-top: 9rem;
+}
+.wb-eintrag {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--color-dark-border);
+}
+.wb-eintrag dt {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.wb-eintrag dt.wb-emoji {
+  font-size: 1.375rem;
+  line-height: 1.5rem;
+}
+.wb-eintrag dd {
+  max-width: 65ch;
+  line-height: 1.55;
+}
+.wb-langform,
+.wb-erklaerung {
+  display: block;
+}
+.wb-langform {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+.wb-erklaerung {
+  color: var(--color-text-primary);
+}
+.wb-kurs {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-academy-accent);
+  text-underline-offset: 0.25em;
+}
+.wb-kurs:hover {
+  color: var(--color-text-primary);
+}
+.wb-knopf {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-dark-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.wb-knopf:hover {
+  border-color: var(--color-academy-accent);
+}
+@media (max-width: 640px) {
+  .wb-eintrag {
+    grid-template-columns: 1fr;
+  }
+}
+/* Die Fläche hinter dem Suchfeld wird erst gebraucht, wenn Text darunter durchläuft */
+@supports (animation-timeline: scroll()) {
+  .wb-leiste {
+    animation: wb-flaeche linear both;
+    animation-timeline: scroll(root);
+    animation-range: 120px 220px;
+  }
+}
+@keyframes wb-flaeche {
+  from { background-color: transparent; }
+  to { background-color: var(--color-dark-base); }
+}
