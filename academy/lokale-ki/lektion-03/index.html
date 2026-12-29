@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="de" class="dark"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Ollama einrichten, ein Modell herunterladen, damit chatten und selbst nachprüfen, dass es ohne Internet läuft."><title>Ollama installieren und offline chatten – Lokale KI: Sprachmodelle auf dem eigenen Rechner | Asklaion</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><!-- Prevent flash: apply theme before render --><script>
+    (function() {
+      const t = localStorage.getItem('theme');
+      if (t === 'light') document.documentElement.classList.replace('dark', 'light');
+    })();
+  </script><link rel="stylesheet" href="/_astro/global.BuT6yjyy.css"></head> <body class="min-h-screen flex flex-col relative bg-light-base dark:bg-dark-base text-light-text-primary dark:text-text-primary transition-colors duration-300">   <div class="fixed inset-0 -z-10 pointer-events-none dark:block hidden" aria-hidden="true"> <div class="absolute inset-0 bg-gradient-to-br from-[#1a1a1a] via-[#0a0a0a] to-[#0a0a0a]"></div> <div class="absolute top-0 right-0 w-[80%] h-[70%] bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.25)_0%,transparent_60%)]"></div> <div class="absolute bottom-0 left-0 w-[60%] h-[50%] bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,158,11,0.15)_0%,transparent_60%)]"></div> </div>   <div class="fixed inset-0 -z-10 pointer-events-none dark:hidden block" aria-hidden="true"> <div class="absolute inset-0 bg-gradient-to-br from-[#fffbeb] via-[#f8fafc] to-[#f8fafc]"></div> <div class="absolute top-0 right-0 w-[80%] h-[70%] bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.12)_0%,transparent_60%)]"></div> <div class="absolute bottom-0 left-0 w-[60%] h-[50%] bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,158,11,0.08)_0%,transparent_60%)]"></div> </div> <nav class="fixed top-0 left-0 right-0 z-50 bg-light-base/90 dark:bg-dark-base/90 backdrop-blur-md border-b border-light-border dark:border-dark-border transition-colors duration-300"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <a href="/" class="flex items-center gap-2 text-light-text-primary dark:text-text-primary hover:text-academy-accent transition-colors"> <span class="font-bold text-lg">Asklaion</span> </a> <div class="hidden md:flex items-center gap-8"> <a href="/academy" class="text-light-text-secondary dark:text-text-secondary hover:text-academy-accent transition-colors text-sm font-medium">Akademie</a> <a href="/forge" class="text-light-text-secondary dark:text-text-secondary hover:text-forge-accent transition-colors text-sm font-medium">Projekte</a> <a href="https://github.com/lollylan" target="_blank" rel="noopener noreferrer" class="text-light-text-secondary dark:text-text-secondary hover:text-light-text-primary dark:hover:text-text-primary transition-colors text-sm font-medium">GitHub</a> <!-- Theme toggle --> <button id="theme-toggle" class="p-2 rounded-lg text-light-text-secondary dark:text-text-secondary hover:text-light-text-primary dark:hover:text-text-primary hover:bg-light-card dark:hover:bg-dark-card transition-colors" aria-label="Darstellung wechseln"> <!-- Sun icon (visible in dark mode) --> <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path> </svg> <!-- Moon icon (visible in light mode) --> <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path> </svg> </button> </div> <div class="flex items-center gap-2 md:hidden"> <!-- Mobile theme toggle --> <button id="theme-toggle-mobile" class="p-2 text-light-text-secondary dark:text-text-secondary hover:text-light-text-primary dark:hover:text-text-primary" aria-label="Darstellung wechseln"> <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path> </svg> <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path> </svg> </button> <button id="mobile-menu-btn" class="text-light-text-secondary dark:text-text-secondary hover:text-light-text-primary dark:hover:text-text-primary p-2" aria-label="Menü öffnen"> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> </div> </div> </div> <div id="mobile-menu" class="hidden md:hidden border-t border-light-border dark:border-dark-border bg-light-base/95 dark:bg-dark-base/95 backdrop-blur-md"> <div class="px-4 py-4 space-y-3"> <a href="/academy" class="block text-light-text-secondary dark:text-text-secondary hover:text-academy-accent transition-colors text-sm font-medium">Akademie</a> <a href="/forge" class="block text-light-text-secondary dark:text-text-secondary hover:text-forge-accent transition-colors text-sm font-medium">Projekte</a> <a href="https://github.com/lollylan" target="_blank" rel="noopener noreferrer" class="block text-light-text-secondary dark:text-text-secondary hover:text-light-text-primary dark:hover:text-text-primary transition-colors text-sm font-medium">GitHub</a> </div> </div> </nav> <main class="pt-16 flex-1">  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <!-- Breadcrumb --> <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm"> <nav class="text-text-muted"> <a href="/academy" class="hover:text-academy-accent transition-colors">Akademie</a> <span class="mx-2">/</span> <a href="/academy/lokale-ki" class="hover:text-academy-accent transition-colors">Lokale KI: Sprachmodelle auf dem eigenen Rechner</a> <span class="mx-2">/</span> <span class="text-text-secondary">Lektion 3</span> </nav> <a href="/academy/woerterbuch" class="wb-kurs">KI-Wörterbuch</a> </div> <!-- Header --> <header class="mb-8"> <div class="flex items-center gap-3 mb-2"> <span class="px-2 py-0.5 text-xs font-medium rounded bg-academy-accent/20 text-academy-accent">
+Lektion 3 von 4 </span> <span class="text-xs text-text-muted">4 Min. Lesezeit</span> </div> <h1 class="text-3xl font-bold text-text-primary">Ollama installieren und offline chatten</h1> </header> <!-- Progress bar --> <div class="mb-8"> <div class="h-1 bg-dark-card rounded-full overflow-hidden"> <div class="h-full bg-academy-accent rounded-full transition-all duration-500" style="width: 75%"></div> </div> </div> <!-- Video embed -->  <!-- Content --> <article class="lektion">  <p>In dieser Lektion bringst du ein Sprachmodell auf deinen Rechner. Die Arbeit ist schnell getan, die meiste Zeit wartest du auf den Download.</p>
+<aside class="callout callout--hinweis"><img class="callout__figur" src="/images/maskottchen/hinweis.webp" width="312" height="300" alt="" loading="lazy" decoding="async"><div class="callout__text">
+<p><strong>Hinweis:</strong> Übe auf deinem eigenen Rechner und mit erfundenen Texten. Auf einem Praxisrechner klärst du die Installation vorher mit der Praxisleitung und eurer IT.</p>
+</div></aside>
+<h2 id="schritt-1-ollama-installieren">Schritt 1: Ollama installieren</h2>
+<p>Du brauchst Windows 10 (22H2) oder neuer beziehungsweise macOS 14 oder neuer. Auf dem Mac nutzt Ollama die Grafikeinheit nur bei Apple-Chips.</p>
+<ol>
+<li>Öffne <a href="https://ollama.com/download">ollama.com/download</a> und wähle dein System.</li>
+<li>Klicke unter Windows auf <strong>Download manually</strong>. Der Befehl darüber macht dasselbe über das Terminal.</li>
+<li>Starte die heruntergeladene Datei und folge den Anweisungen. Administratorrechte brauchst du unter Windows nicht.</li>
+</ol>
+<figure class="lektionsbild"> <a href="/images/academy/lokale-ki/download.webp" target="_blank" rel="noopener" aria-label="Bild in voller Größe öffnen: Downloadseite von Ollama mit ausgewähltem Reiter Windows und dem Link Download manually"> <img src="/images/academy/lokale-ki/download.webp" alt="Downloadseite von Ollama mit ausgewähltem Reiter Windows und dem Link Download manually" width="680" height="510" loading="lazy" decoding="async"> </a> <figcaption><p>Die Downloadseite für Windows. „Download manually“ lädt das normale Installationsprogramm.</p></figcaption> </figure>
+<p>Ollama läuft danach im Hintergrund. Ein Konto brauchst du für lokale Modelle nicht. Wenn du zum Anmelden aufgefordert wirst, kannst du das überspringen.</p>
+<h2 id="schritt-2-modell-herunterladen-und-starten">Schritt 2: Modell herunterladen und starten</h2>
+<p>Öffne ein Terminal: unter Windows im Startmenü <strong>PowerShell</strong> eingeben, auf dem Mac das Programm <strong>Terminal</strong> öffnen. Gib dann ein:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>ollama run gemma4:12b</span></span></code></pre>
+<p>Beim ersten Mal lädt Ollama das Modell herunter, hier 7,6 GB. Danach startet es direkt von der Festplatte. Hat dein Rechner weniger Speicher, nimm die kleine Fassung mit 4,3 GB:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>ollama run gemma4:e2b-it-qat</span></span></code></pre>
+<p>Der Teil vor dem Doppelpunkt ist die Modellfamilie, der Teil dahinter die Größe oder Fassung. Welche es gibt, steht in der <a href="https://ollama.com/library">Modellübersicht</a>.</p>
+<h2 id="schritt-3-die-erste-frage">Schritt 3: Die erste Frage</h2>
+<p>Sobald <code>&gt;&gt;&gt;</code> erscheint, kannst du schreiben:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>Formuliere einen freundlichen Aushang für das Wartezimmer: Am 24. Februar schließen wir wegen einer Teamfortbildung schon um 12 Uhr. Höchstens 50 Wörter.</span></span></code></pre>
+<p>Manche Modelle zeigen vor der Antwort ihre Zwischenüberlegungen. Das ist normal und dauert etwas. Mit <code>/bye</code> beendest du den Chat.</p>
+<p>Lieber mit Fenster statt Terminal? Öffne die <strong>Ollama-App</strong> über das Startmenü. Dort wählst du das Modell aus und chattest wie gewohnt.</p>
+<h2 id="schritt-4-der-offline-test">Schritt 4: Der Offline-Test</h2>
+<p>Jetzt prüfst du, ob es stimmt:</p>
+<ol>
+<li>Schalte das WLAN aus und zieh das Netzwerkkabel.</li>
+<li>Ruf im Browser eine Webseite auf. Sie darf nicht laden.</li>
+<li>Stell deinem lokalen Modell eine neue Frage.</li>
+</ol>
+<p>Es antwortet trotzdem. Damit hast du gezeigt, dass dieses Modell auf deinem Rechner arbeitet.</p>
+<aside class="callout callout--achtung"><img class="callout__figur" src="/images/maskottchen/achtung.webp" width="387" height="300" alt="" loading="lazy" decoding="async"><div class="callout__text">
+<p><strong>Achtung:</strong> Ollama bietet auch <strong>Cloud-Modelle</strong> an. Sie erscheinen in derselben Oberfläche, rechnen aber auf fremden Servern, und deine Eingaben werden dorthin übertragen. Du erkennst sie am Zusatz <code>cloud</code> im Namen.</p>
+</div></aside>
+<h2 id="schritt-5-die-cloud-abschalten">Schritt 5: Die Cloud abschalten</h2>
+<p>Damit niemand versehentlich ein Cloud-Modell auswählt, kannst du diese Funktionen ganz ausschalten. Unter Windows in der PowerShell:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>setx OLLAMA_NO_CLOUD 1</span></span></code></pre>
+<p>Beende Ollama danach über das Symbol unten rechts neben der Uhr und starte es neu. Auf dem Mac trägst du es in die Datei <code>~/.ollama/server.json</code> ein:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>{</span></span>
+<span class="line"><span>  &quot;disable_ollama_cloud&quot;: true</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>Cloud-Modelle und die Websuche von Ollama stehen dann nicht mehr zur Verfügung. Lokale Modelle laufen weiter.</p>
+<h2 id="läuft-es-auf-der-grafikkarte">Läuft es auf der Grafikkarte?</h2>
+<p>Stell eine Frage und gib gleich danach in einem zweiten Terminal ein:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="plaintext"><code><span class="line"><span>ollama ps</span></span></code></pre>
+<p>In der Spalte <strong>PROCESSOR</strong> steht, wo gerechnet wird:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Anzeige</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>100% GPU</code></td><td>Alles liegt auf der Grafikkarte, so soll es sein</td></tr><tr><td><code>48%/52% CPU/GPU</code></td><td>Das Modell passt nicht ganz hinein und wird langsamer</td></tr><tr><td><code>100% CPU</code></td><td>Die Grafikkarte wird nicht genutzt</td></tr></tbody></table>
+<p>Bei den unteren beiden hilft meist ein kleineres Modell.</p>
+<h2 id="die-wichtigsten-befehle">Die wichtigsten Befehle</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Befehl</th><th>Was er tut</th></tr></thead><tbody><tr><td><code>ollama run NAME</code></td><td>Modell starten, bei Bedarf vorher herunterladen</td></tr><tr><td><code>ollama pull NAME</code></td><td>Modell nur herunterladen</td></tr><tr><td><code>ollama ls</code></td><td>Vorhandene Modelle und ihre Größe anzeigen</td></tr><tr><td><code>ollama ps</code></td><td>Zeigen, was gerade geladen ist</td></tr><tr><td><code>ollama rm NAME</code></td><td>Modell löschen und Platz freigeben</td></tr></tbody></table>
+<aside class="callout callout--tipp"><img class="callout__figur" src="/images/maskottchen/tipp.webp" width="248" height="300" alt="" loading="lazy" decoding="async"><div class="callout__text">
+<p><strong>Tipp:</strong> Wird die Systemfestplatte voll? Den Speicherort der Modelle kannst du über die Umgebungsvariable <code>OLLAMA_MODELS</code> ändern. Wie das geht, steht in der <a href="https://docs.ollama.com/windows">Anleitung für Windows</a>.</p>
+</div></aside>
+<h2 id="wenn-es-klemmt">Wenn es klemmt</h2>
+<ul>
+<li><strong><code>ollama</code> wird nicht gefunden:</strong> Terminal schließen und neu öffnen.</li>
+<li><strong>Sehr langsam:</strong> Mit <code>ollama ps</code> nachsehen und ein kleineres Modell nehmen.</li>
+<li><strong>Fehlermeldung wegen Speicher:</strong> Andere Programme schließen oder ein kleineres Modell nehmen.</li>
+<li><strong>Das Modell vergisst den Anfang eines langen Textes:</strong> Das Kontextfenster ist zu klein. Bei Grafikkarten unter 24 GB stellt Ollama nur 4.096 Token ein, das sind wenige Seiten Text. In der App lässt es sich unter <strong>Settings</strong> vergrößern. Das kostet zusätzlichen Speicher.</li>
+</ul>
+<aside class="callout callout--aufgabe"><img class="callout__figur" src="/images/maskottchen/aufgabe.webp" width="320" height="300" alt="" loading="lazy" decoding="async"><div class="callout__text">
+<p><strong>Aufgabe:</strong> Gib deinem lokalen Modell und deinem gewohnten Chat denselben Auftrag, zum Beispiel den Aushang von oben. Vergleiche Tempo, Sprache und Fehler.</p>
+</div></aside>
+<h2 id="was-du-gelernt-hast">Was du gelernt hast</h2>
+<ul>
+<li><code>ollama run</code> lädt ein Modell herunter und startet es</li>
+<li>Der Offline-Test zeigt, dass das Modell bei dir rechnet</li>
+<li>Cloud-Modelle laufen nicht lokal und lassen sich abschalten</li>
+</ul>
+<h2 id="nächste-lektion">Nächste Lektion</h2>
+<p>Das Modell läuft. Jetzt geht es darum, was du beachten musst, bevor du es in der Praxis einsetzt.</p>  </article> <!-- Navigation --> <nav class="mt-10 pt-8 border-t border-dark-border flex justify-between items-center gap-4"> <a href="/academy/lokale-ki/lektion-02" class="group flex items-center gap-2 text-text-secondary hover:text-academy-accent transition-colors"> <svg class="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> <div class="text-right"> <span class="text-xs text-text-muted block">Vorherige Lektion</span> <span class="text-sm font-medium">Welche Hardware du brauchst</span> </div> </a> <a id="next-lesson-link" href="/academy/lokale-ki/lektion-04" data-course="lokale-ki" data-lesson="3" data-total="4" class="group flex items-center gap-3 px-5 py-3 bg-green-600/20 border border-green-600/40 hover:bg-green-600/30 rounded-lg transition-colors text-right"> <div> <span class="text-xs text-green-400 block">Lektion abschließen & weiter</span> <span class="text-sm font-medium text-text-primary">Lokale KI in der Praxis einsetzen</span> </div> <svg class="w-5 h-5 text-green-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </nav> </div> <script type="module">document.querySelectorAll("article pre").forEach(e=>{const o=document.createElement("div");o.className="relative group",e.parentNode.insertBefore(o,e),o.appendChild(e);const t=document.createElement("button");t.className="absolute top-2 right-2 px-2 py-1 text-xs rounded bg-dark-border/80 text-text-muted hover:text-text-primary hover:bg-dark-border opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-all duration-200 font-sans",t.textContent="Kopieren",t.addEventListener("click",()=>{const a=(e.querySelector("code")||e).textContent||"";navigator.clipboard.writeText(a).then(()=>{t.textContent="Kopiert!",t.classList.add("text-academy-accent"),setTimeout(()=>{t.textContent="Kopieren",t.classList.remove("text-academy-accent")},2e3)})}),o.appendChild(t)});</script> <script type="module">const e=document.getElementById("next-lesson-link");if(e){const t=e.dataset.course,s=parseInt(e.dataset.lesson,10),l=parseInt(e.dataset.total,10);e.addEventListener("click",()=>{localStorage.setItem(`academy_${t}_lesson_${s}`,"completed");let o=!0;for(let a=1;a<=l;a++)if(localStorage.getItem(`academy_${t}_lesson_${a}`)!=="completed"){o=!1;break}o&&localStorage.setItem(`academy_course_${t}`,"completed")})}</script>  </main> <footer class="border-t border-light-border dark:border-dark-border bg-light-base/80 dark:bg-dark-base/80 backdrop-blur-md transition-colors duration-300"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <div class="flex flex-col md:flex-row justify-between items-center gap-4"> <div class="flex items-center gap-6 text-sm text-light-text-muted dark:text-text-muted"> <a href="/impressum" class="hover:text-light-text-secondary dark:hover:text-text-secondary transition-colors">Impressum</a> <a href="/anforderungen" class="hover:text-light-text-secondary dark:hover:text-text-secondary transition-colors">Anforderungen</a> <a href="/lizenz" class="hover:text-light-text-secondary dark:hover:text-text-secondary transition-colors">Lizenz</a> <a href="https://github.com/lollylan" target="_blank" rel="noopener noreferrer" class="hover:text-light-text-secondary dark:hover:text-text-secondary transition-colors">GitHub</a> </div> <p class="text-sm text-light-text-muted dark:text-text-muted">&copy; 2026 Dr. Florian Rasche &middot; Asklaion &middot; MIT Lizenz</p> </div> <p class="text-center text-xs text-light-text-muted dark:text-text-muted mt-4">Open Source &middot; MIT Lizenz &middot; 100 % lokal</p> </div> </footer> <script type="module">function n(){const t=document.documentElement,e=t.classList.contains("dark");t.classList.replace(e?"dark":"light",e?"light":"dark"),localStorage.setItem("theme",e?"light":"dark")}document.getElementById("theme-toggle")?.addEventListener("click",n);document.getElementById("theme-toggle-mobile")?.addEventListener("click",n);document.getElementById("mobile-menu-btn")?.addEventListener("click",()=>{document.getElementById("mobile-menu")?.classList.toggle("hidden")});</script> </body> </html>
