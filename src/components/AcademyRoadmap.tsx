@@ -101,10 +101,11 @@ export default function AcademyRoadmap({ courses }: Props) {
 
   return (
     <div className="max-w-5xl mx-auto py-8">
-      {/* Reset progress button */}
-      {hasAnyProgress && (
-        <div className="flex justify-end mb-6">
-          {showResetConfirm ? (
+      {/* Wörterbuch-Suche und Fortschritt zurücksetzen */}
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <WoerterbuchFeld />
+        {hasAnyProgress && (
+          showResetConfirm ? (
             <div className="flex items-center gap-3 px-4 py-2 rounded-lg border border-red-500/30 bg-red-500/10">
               <span className="text-sm text-red-400">Gesamten Fortschritt zurücksetzen?</span>
               <button
@@ -130,9 +131,9 @@ export default function AcademyRoadmap({ courses }: Props) {
               </svg>
               Fortschritt zurücksetzen
             </button>
-          )}
-        </div>
-      )}
+          )
+        )}
+      </div>
 
       {tiers.map((tierCourses, tierIndex) => (
         <div key={tierIndex}>
@@ -165,6 +166,18 @@ export default function AcademyRoadmap({ courses }: Props) {
   );
 }
 
+/** Kleines Suchfeld, führt auf die Seite des KI-Wörterbuchs */
+function WoerterbuchFeld() {
+  return (
+    <form role="search" action={`${base}academy/woerterbuch/`} method="get" className="wb-suche wb-suche--klein">
+      <label htmlFor="wb-start" className="sr-only">Begriff im KI-Wörterbuch suchen</label>
+      <svg className="wb-suche__lupe" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-5.2-5.2m1.7-4.8a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+      </svg>
+      <input id="wb-start" type="search" name="q" placeholder="KI-Wörterbuch" autoComplete="off" autoCapitalize="off" spellCheck={false} enterKeyHint="search" />
+    </form>
+  );
+}
 
 function CourseNode({
   course,

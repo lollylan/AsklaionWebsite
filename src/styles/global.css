@@ -272,6 +272,43 @@
   outline: 2px solid var(--color-academy-accent);
   outline-offset: 2px;
 }
+/* Dezente Fassung in der Zeile „Fortschritt zurücksetzen“ */
+.wb-suche--klein {
+  flex: 0 1 11.5rem;
+}
+.wb-suche--klein .wb-suche__lupe {
+  left: 0.75rem;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.wb-suche--klein input {
+  height: 1.875rem;
+  padding: 0 0.5rem 0 2.125rem;
+  font-size: 0.75rem;
+  background: transparent;
+}
+.wb-suche--klein input::placeholder {
+  font-size: 0.75rem;
+}
+@media (pointer: coarse) {
+  /* unter 16px zoomt iOS beim Antippen in die Seite */
+  .wb-suche--klein input {
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 480px) {
+  .wb-suche--klein {
+    flex: 1 1 8.75rem;
+    max-width: 11.5rem;
+  }
+  .wb-suche--klein .wb-suche__lupe {
+    left: 0.5rem;
+  }
+  .wb-suche--klein input {
+    padding: 0 0.25rem 0 1.75rem;
+  }
+}
 .wb-leiste {
   position: sticky;
   top: 4rem;
