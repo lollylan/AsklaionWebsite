@@ -1,0 +1,133 @@
+---
+title: "Ollama installieren und offline chatten"
+course: "lokale-ki"
+lesson_number: 3
+description: "Ollama einrichten, ein Modell herunterladen, damit chatten und selbst nachprüfen, dass es ohne Internet läuft."
+video_url: ""
+---
+import Bild from '../../../components/Bild.astro';
+
+In dieser Lektion bringst du ein Sprachmodell auf deinen Rechner. Die Arbeit ist schnell getan, die meiste Zeit wartest du auf den Download.
+
+> **Hinweis:** Übe auf deinem eigenen Rechner und mit erfundenen Texten. Auf einem Praxisrechner klärst du die Installation vorher mit der Praxisleitung und eurer IT.
+
+## Schritt 1: Ollama installieren
+
+Du brauchst Windows 10 (22H2) oder neuer beziehungsweise macOS 14 oder neuer. Auf dem Mac nutzt Ollama die Grafikeinheit nur bei Apple-Chips.
+
+1. Öffne [ollama.com/download](https://ollama.com/download) und wähle dein System.
+2. Klicke unter Windows auf **Download manually**. Der Befehl darüber macht dasselbe über das Terminal.
+3. Starte die heruntergeladene Datei und folge den Anweisungen. Administratorrechte brauchst du unter Windows nicht.
+
+<Bild src="academy/lokale-ki/download.webp" alt="Downloadseite von Ollama mit ausgewähltem Reiter Windows und dem Link Download manually" width={680} height={510}>
+Die Downloadseite für Windows. „Download manually“ lädt das normale Installationsprogramm.
+</Bild>
+
+Ollama läuft danach im Hintergrund. Ein Konto brauchst du für lokale Modelle nicht. Wenn du zum Anmelden aufgefordert wirst, kannst du das überspringen.
+
+## Schritt 2: Modell herunterladen und starten
+
+Öffne ein Terminal: unter Windows im Startmenü **PowerShell** eingeben, auf dem Mac das Programm **Terminal** öffnen. Gib dann ein:
+
+```
+ollama run gemma4:12b
+```
+
+Beim ersten Mal lädt Ollama das Modell herunter, hier 7,6 GB. Danach startet es direkt von der Festplatte. Hat dein Rechner weniger Speicher, nimm die kleine Fassung mit 4,3 GB:
+
+```
+ollama run gemma4:e2b-it-qat
+```
+
+Der Teil vor dem Doppelpunkt ist die Modellfamilie, der Teil dahinter die Größe oder Fassung. Welche es gibt, steht in der [Modellübersicht](https://ollama.com/library).
+
+## Schritt 3: Die erste Frage
+
+Sobald `>>>` erscheint, kannst du schreiben:
+
+```
+Formuliere einen freundlichen Aushang für das Wartezimmer: Am 24. Februar schließen wir wegen einer Teamfortbildung schon um 12 Uhr. Höchstens 50 Wörter.
+```
+
+Manche Modelle zeigen vor der Antwort ihre Zwischenüberlegungen. Das ist normal und dauert etwas. Mit `/bye` beendest du den Chat.
+
+Lieber mit Fenster statt Terminal? Öffne die **Ollama-App** über das Startmenü. Dort wählst du das Modell aus und chattest wie gewohnt.
+
+## Schritt 4: Der Offline-Test
+
+Jetzt prüfst du, ob es stimmt:
+
+1. Schalte das WLAN aus und zieh das Netzwerkkabel.
+2. Ruf im Browser eine Webseite auf. Sie darf nicht laden.
+3. Stell deinem lokalen Modell eine neue Frage.
+
+Es antwortet trotzdem. Damit hast du gezeigt, dass dieses Modell auf deinem Rechner arbeitet.
+
+> **Achtung:** Ollama bietet auch **Cloud-Modelle** an. Sie erscheinen in derselben Oberfläche, rechnen aber auf fremden Servern, und deine Eingaben werden dorthin übertragen. Du erkennst sie am Zusatz `cloud` im Namen.
+
+## Schritt 5: Die Cloud abschalten
+
+Damit niemand versehentlich ein Cloud-Modell auswählt, kannst du diese Funktionen ganz ausschalten. Unter Windows in der PowerShell:
+
+```
+setx OLLAMA_NO_CLOUD 1
+```
+
+Beende Ollama danach über das Symbol unten rechts neben der Uhr und starte es neu. Auf dem Mac trägst du es in die Datei `~/.ollama/server.json` ein:
+
+```
+{
+  "disable_ollama_cloud": true
+}
+```
+
+Cloud-Modelle und die Websuche von Ollama stehen dann nicht mehr zur Verfügung. Lokale Modelle laufen weiter.
+
+## Läuft es auf der Grafikkarte?
+
+Stell eine Frage und gib gleich danach in einem zweiten Terminal ein:
+
+```
+ollama ps
+```
+
+In der Spalte **PROCESSOR** steht, wo gerechnet wird:
+
+| Anzeige | Bedeutung |
+|---|---|
+| `100% GPU` | Alles liegt auf der Grafikkarte, so soll es sein |
+| `48%/52% CPU/GPU` | Das Modell passt nicht ganz hinein und wird langsamer |
+| `100% CPU` | Die Grafikkarte wird nicht genutzt |
+
+Bei den unteren beiden hilft meist ein kleineres Modell.
+
+## Die wichtigsten Befehle
+
+| Befehl | Was er tut |
+|---|---|
+| `ollama run NAME` | Modell starten, bei Bedarf vorher herunterladen |
+| `ollama pull NAME` | Modell nur herunterladen |
+| `ollama ls` | Vorhandene Modelle und ihre Größe anzeigen |
+| `ollama ps` | Zeigen, was gerade geladen ist |
+| `ollama rm NAME` | Modell löschen und Platz freigeben |
+
+> **Tipp:** Wird die Systemfestplatte voll? Den Speicherort der Modelle kannst du über die Umgebungsvariable `OLLAMA_MODELS` ändern. Wie das geht, steht in der [Anleitung für Windows](https://docs.ollama.com/windows).
+
+## Wenn es klemmt
+
+- **`ollama` wird nicht gefunden:** Terminal schließen und neu öffnen.
+- **Sehr langsam:** Mit `ollama ps` nachsehen und ein kleineres Modell nehmen.
+- **Fehlermeldung wegen Speicher:** Andere Programme schließen oder ein kleineres Modell nehmen.
+- **Das Modell vergisst den Anfang eines langen Textes:** Das Kontextfenster ist zu klein. Bei Grafikkarten unter 24 GB stellt Ollama nur 4.096 Token ein, das sind wenige Seiten Text. In der App lässt es sich unter **Settings** vergrößern. Das kostet zusätzlichen Speicher.
+
+> **Aufgabe:** Gib deinem lokalen Modell und deinem gewohnten Chat denselben Auftrag, zum Beispiel den Aushang von oben. Vergleiche Tempo, Sprache und Fehler.
+
+## Was du gelernt hast
+
+- `ollama run` lädt ein Modell herunter und startet es
+- Der Offline-Test zeigt, dass das Modell bei dir rechnet
+- Cloud-Modelle laufen nicht lokal und lassen sich abschalten
+
+## Nächste Lektion
+
+Das Modell läuft. Jetzt geht es darum, was du beachten musst, bevor du es in der Praxis einsetzt.

@@ -1,0 +1,126 @@
+---
+title: "Lokale KI in der Praxis einsetzen"
+course: "lokale-ki"
+lesson_number: 4
+description: "Was lokal für Patientendaten bringt, welche Lücken bleiben und wie du ein Modell vor dem Einsatz testest. Mit Checkliste und Selbsttest."
+video_url: ""
+---
+
+Ein Befund, ein Arztbrief, ein Fax mit Name und Geburtsdatum: So etwas gehört nicht in einen normalen Chatdienst. Hier spielt lokale KI ihre größte Stärke aus, denn die Daten müssen das Haus gar nicht erst verlassen.
+
+> **Hinweis:** Diese Lektion ist eine Orientierung und keine Rechtsberatung. Stand: Dezember 2026.
+
+## Was lokal dir abnimmt
+
+Rechnet das Modell wirklich nur auf eurem Gerät, bekommt kein KI-Anbieter die Eingaben. Damit entfallen Fragen nach dem Serverstandort, nach der Nutzung zum Training und nach einem Vertrag zur Auftragsverarbeitung mit dem KI-Anbieter. Auch die Datenschutzkonferenz hält technisch geschlossene Systeme aus Datenschutzsicht für vorzugswürdig.
+
+## Was trotzdem gilt
+
+Lokal ist keine Freikarte. Die DSGVO gilt auch für Daten, die im Haus bleiben, und verantwortlich ist die Praxis:
+
+- **Freigabe:** Die Praxisleitung entscheidet, wofür das Werkzeug benutzt wird, und bezieht den Datenschutzbeauftragten ein, falls es einen gibt.
+- **Dokumentation:** Der Einsatz gehört ins Verzeichnis der Verarbeitungstätigkeiten. Ob eine Datenschutz-Folgenabschätzung nötig ist, muss geprüft werden.
+- **Fernwartung:** Kommt ein IT-Dienstleister auf den Rechner, braucht es mit ihm die üblichen Verträge.
+- **Medizinprodukterecht:** Soll das Programm für einzelne Patienten Diagnosen oder Therapien vorschlagen, hilft es nicht, dass es lokal läuft. Lies dazu [Was du nicht vibecoden solltest](/academy/vibecoding-grenzen/lektion-01).
+
+> **Achtung:** Es gibt auch medizinische Modelle zum Herunterladen, etwa MedGemma. Der Name macht sie nicht zum zugelassenen Medizinprodukt. Lass sie keine Diagnosen stellen und keine Dosierungen festlegen.
+
+## Fünf Lücken, die leicht übersehen werden
+
+**1. Das Cloud-Modell in der Auswahlliste.** Ein falscher Klick, und die Eingabe geht ins Internet. Schalte die Cloud-Funktionen ab, wie in Lektion 3 gezeigt.
+
+**2. Der Chatverlauf auf der Festplatte.** Die Ollama-App speichert Chats und Anhänge in einer unverschlüsselten Datenbank auf dem Rechner. Im Terminal werden Eingaben ebenfalls in einer Verlaufsdatei abgelegt. Wer an das Benutzerkonto oder die Festplatte kommt, kann mitlesen. Nötig sind eine verschlüsselte Festplatte, zum Beispiel mit BitLocker, eigene Benutzerkonten und eine Regel, wann gelöscht wird.
+
+**3. Das Netzwerk.** Ollama ist nach der Installation nur auf dem eigenen Rechner erreichbar. Gibst du es fürs Praxisnetz frei, kann jedes Gerät im Netz das Modell benutzen, denn eine Anmeldung gibt es dort nicht. Lass das von eurer IT absichern, und mach Ollama niemals aus dem Internet erreichbar.
+
+**4. Das Programm drumherum.** Ollama ist nur der Motor. Eine Oberfläche, eine Browser-Erweiterung oder ein selbst gebautes Programm kann trotzdem Daten verschicken. Prüfe jedes Teil einzeln.
+
+**5. Der Agent, der mitliest.** Baust du mit Claude Code oder Codex ein Programm für dein lokales Modell, rechnet der Agent in der Regel beim Anbieter. Entwickle deshalb nur mit erfundenen Daten.
+
+## Erst testen, dann einsetzen
+
+Ob ein Modell für deine Aufgabe reicht, sagt dir keine Rangliste. Das findest du mit einem kleinen Test heraus:
+
+1. **Eine Aufgabe festlegen**, so eng wie möglich. Zum Beispiel: „Finde Absender, Datum und Art des Dokuments.“
+2. **Zwanzig erfundene Beispiele** anlegen, auch schwierige: fehlendes Datum, zwei Absender, schlechte Texterkennung.
+3. **Die richtigen Antworten** vorher selbst aufschreiben.
+4. **Vergleichen und zählen.** Welche Fehler kommen vor, und würden sie im Alltag auffallen?
+5. **Größeres Modell nur bei Bedarf.** Reicht das kleine, ist es schneller und genügsamer.
+
+Ein Prompt, mit dem du anfangen kannst:
+
+```
+Du bekommst den Text eines eingegangenen Schreibens.
+Gib genau drei Zeilen aus:
+Absender: ...
+Datum des Schreibens: ...
+Art des Dokuments: Befund, Rezeptanforderung, Rechnung oder Sonstiges
+
+Verwende nur, was im Text steht. Fehlt eine Angabe, schreibe „nicht angegeben“.
+
+Text:
+[erfundenes Beispiel einfügen]
+```
+
+Kleine Modelle arbeiten deutlich zuverlässiger, wenn du eine einzige Aufgabe stellst, das Format vorgibst und eine Antwort für fehlende Angaben erlaubst.
+
+> **Empfehlung:** Fang mit etwas an, bei dem ein Fehler auffällt und nichts kaputt macht. Ein falsch benanntes Fax findest du wieder. Ein falscher Wert im Arztbrief kann Schaden anrichten.
+
+## Checkliste vor dem ersten echten Einsatz
+
+- [ ] Offline-Test bestanden
+- [ ] Cloud-Funktionen abgeschaltet
+- [ ] Festplatte verschlüsselt, Benutzerkonten getrennt
+- [ ] Geklärt, wo Verläufe liegen und wann sie gelöscht werden
+- [ ] Nicht aus dem Internet erreichbar
+- [ ] Mit erfundenen Beispielen getestet
+- [ ] Ein Mensch prüft jedes Ergebnis
+- [ ] Von der Praxisleitung freigegeben und dokumentiert
+
+## Selbsttest
+
+<details>
+<summary>1. Dein PC hat 64 GB Arbeitsspeicher und eine Grafikkarte mit 8 GB VRAM. Läuft ein Modell mit 17 GB?</summary>
+
+Ja, aber langsam. Es passt nicht in den VRAM und liegt deshalb größtenteils im normalen Arbeitsspeicher. (Lektion 2)
+
+</details>
+
+<details>
+<summary>2. Warum kann ein Mac mit 64 GB Unified Memory größere Modelle nutzen als ein PC mit 16 GB VRAM?</summary>
+
+Weil sich Prozessor und Grafikeinheit den ganzen Speicher teilen. Das Modell darf also größer sein als auf der Grafikkarte. Schneller ist der Mac dadurch nicht automatisch. (Lektion 2)
+
+</details>
+
+<details>
+<summary>3. Wie zeigst du einer Kollegin, dass ein Modell lokal läuft?</summary>
+
+WLAN aus, Netzwerkkabel ziehen, neue Frage stellen. Antwortet es, rechnet es auf dem Gerät. (Lektion 3)
+
+</details>
+
+<details>
+<summary>4. In der Auswahlliste steht ein sehr großes Modell mit dem Zusatz „cloud“. Darf ein Befund hinein?</summary>
+
+Nein. Das Modell läuft auf fremden Servern, auch wenn du es über Ollama auf deinem Rechner bedienst. (Lektion 3)
+
+</details>
+
+<details>
+<summary>5. „Läuft lokal, also brauchen wir uns um Datenschutz nicht zu kümmern.“ Stimmt das?</summary>
+
+Nein. Freigabe, Dokumentation, Zugriffsschutz und Löschregeln braucht ihr trotzdem. (Lektion 4)
+
+</details>
+
+## Wie geht es weiter?
+
+- **Du willst ein Programm mit lokaler KI bauen:** [Vibecoding für absolute Anfänger](/academy/vibecoding-anfaenger)
+- **Du willst ein fertiges Programm ausprobieren:** [FaxFinity](/forge/faxfinity) und [Medical Scribe](/forge/medical-scribe)
+- **Du willst Bilder und Videos lokal erzeugen:** [Bilder, Videos und Musik lokal erzeugen](/academy/lokale-assets-comfyui)
+
+## Quellen
+
+- [Datenschutzkonferenz: Künstliche Intelligenz und Datenschutz, 6. Mai 2024](https://datenschutzkonferenz-online.de/media/oh/20240506_DSK_Orientierungshilfe_KI_und_Datenschutz.pdf)
+- [Ollama: häufige Fragen zum lokalen Betrieb](https://docs.ollama.com/faq)

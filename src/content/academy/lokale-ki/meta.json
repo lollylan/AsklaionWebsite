@@ -1,0 +1,7 @@
+{
+  "title": "Lokale KI: Sprachmodelle auf dem eigenen Rechner",
+  "slug": "lokale-ki",
+  "description": "Ein Sprachmodell, das auf deinem Rechner läuft und auch ohne Internet antwortet. Welche Hardware du brauchst, wie du es mit Ollama installierst und wofür es sich in der Praxis eignet.",
+  "level": "Fortgeschritten",
+  "prerequisites": ["grundwissen-ki"]
+}

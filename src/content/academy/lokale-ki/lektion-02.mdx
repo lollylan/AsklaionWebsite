@@ -1,0 +1,112 @@
+---
+title: "Welche Hardware du brauchst"
+course: "lokale-ki"
+lesson_number: 2
+description: "VRAM, Unified Memory und normaler Arbeitsspeicher: was über Größe und Tempo entscheidet und was auf deinem Rechner läuft."
+video_url: ""
+---
+
+Bei der Hardware kommt es vor allem auf zwei Fragen an:
+
+1. **Passt das Modell in den Speicher?** Davon hängt ab, wie groß es sein darf.
+2. **Wie schnell ist dieser Speicher?** Davon hängt ab, wie schnell die Antwort kommt.
+
+Der Prozessor, auf den man beim PC-Kauf sonst schaut, ist hier weniger wichtig.
+
+## Warum der Speicher so wichtig ist
+
+Ein Sprachmodell schreibt seine Antwort Stück für Stück. Ein solches Stück heißt **Token** und ist ein kurzes Wort oder ein Wortteil. Für jedes Token muss der Rechner einen großen Teil des Modells aus dem Speicher lesen. Bei einem Modell mit 8 GB sind das bis zu 8 GB pro Token.
+
+Die Festplatte ist dafür viel zu langsam. Das Modell wird deshalb beim Start in einen schnelleren Speicher geladen. Davon gibt es drei Arten.
+
+## Drei Arten von Speicher
+
+**VRAM** ist der eigene Speicher der Grafikkarte. Er ist sehr schnell, aber knapp: Übliche Karten haben 8 bis 32 GB. Nachrüsten lässt er sich nicht.
+
+**Unified Memory** heißt gemeinsamer Speicher. Prozessor und Grafikeinheit teilen sich einen großen Topf. Das gibt es bei Macs mit Apple-Chip und bei einigen PCs, die für KI gebaut sind. So passen auch große Modelle hinein. Das Tempo liegt je nach Gerät zwischen normalem Arbeitsspeicher und einer großen Grafikkarte.
+
+**RAM** ist der normale Arbeitsspeicher. Er ist groß und lässt sich in vielen PCs erweitern, ist aber deutlich langsamer. Ohne passende Grafikkarte rechnet der Prozessor mit diesem Speicher. Das funktioniert, braucht aber Geduld.
+
+Wie schnell ein Speicher Daten liefert, heißt **Bandbreite**:
+
+| Speicher | Beispiel | Bandbreite |
+|---|---|---|
+| RAM | Aktueller PC mit zwei Modulen DDR5-5600 | rund 90 GB/s |
+| Unified Memory | NVIDIA DGX Spark | 273 GB/s |
+| Unified Memory | Mac mit M5 Pro | bis 307 GB/s |
+| Unified Memory | Mac mit M5 Max | 460 bis 614 GB/s |
+| VRAM | GeForce RTX 4090 | rund 1.000 GB/s |
+
+## Was das in der Praxis ausmacht
+
+Wir haben auf einem PC mit RTX 4090 (24 GB VRAM) und 64 GB RAM dieselbe Aufgabe zweimal gestellt: einmal mit Grafikkarte, einmal nur mit Prozessor und RAM.
+
+| Modell | Größe | Grafikkarte | Nur Prozessor und RAM |
+|---|---|---|---|
+| gemma4:12b | 7,6 GB | rund 45 Token/s | rund 4 Token/s |
+| gemma4:26b | 17 GB | rund 105 Token/s | rund 15 Token/s |
+
+Bei 4 Token pro Sekunde siehst du dem Text beim Entstehen zu, und eine halbe Seite dauert über eine Minute. Ab etwa 10 Token pro Sekunde kannst du bequem mitlesen.
+
+Überraschend ist, dass das größere Modell schneller ist. Es besteht aus vielen Spezialisten, von denen pro Token nur einige arbeiten. Das nennt sich **Mixture of Experts**, kurz MoE. In den Speicher passen muss trotzdem das ganze Modell. Hast du viel RAM, aber keine starke Grafikkarte, sind solche Modelle oft die beste Wahl.
+
+> **Gut zu wissen:** Passt ein Modell nicht ganz in den VRAM, lagert Ollama einen Teil in den RAM aus. Es läuft dann weiter, wird aber deutlich langsamer. Ein kleineres Modell, das ganz hineinpasst, ist meist angenehmer.
+
+## Wie groß ist ein Modell?
+
+Hinter dem Namen steht oft eine Zahl wie **12b**. Das „b“ steht für *billion*, also Milliarden Parameter. Mehr Parameter bedeuten meist bessere Antworten und immer mehr Speicherbedarf.
+
+Damit die Modelle auf normale Geräte passen, werden die Zahlen gerundet gespeichert. Das heißt **Quantisierung**. Üblich sind rund 4 Bit pro Parameter, oft als **Q4** bezeichnet. Das kostet etwas Genauigkeit und spart sehr viel Platz.
+
+Die Faustregel für Q4:
+
+> Milliarden Parameter × 0,6 = ungefähre Größe in GB. Dazu 2 bis 4 GB Reserve, bei langen Texten mehr.
+
+Ein Modell mit 12 Milliarden Parametern braucht also rund 7 GB, mit Reserve etwa 10 GB. Die Reserve ist für das **Kontextfenster** da, also für deinen Text und den bisherigen Chat. Auch Windows und offene Programme belegen etwas VRAM.
+
+## Was läuft auf deinem Rechner?
+
+| Dein Rechner | Modelle zum Ausprobieren | Was du erwarten kannst |
+|---|---|---|
+| 8 GB RAM, keine Grafikkarte | ministral-3:3b (3 GB) | Zum Kennenlernen, für kurze Texte |
+| 16 GB RAM, keine Grafikkarte | gemma4:e2b-it-qat (4,3 GB) | Einfache Aufgaben mit etwas Geduld |
+| 32 GB RAM, keine Grafikkarte | gemma4:26b (17 GB) | Brauchbar, wenn es nicht eilt |
+| Grafikkarte mit 8 GB VRAM | gemma4:e2b-it-qat (4,3 GB) oder ministral-3:8b (6 GB) | Flott bei einfachen Aufgaben |
+| Grafikkarte mit 12 bis 16 GB VRAM | gemma4:12b (7,6 GB) | Guter Einstieg für Alltagstexte |
+| Grafikkarte mit 24 GB VRAM | gemma4:26b (17 GB) oder qwen3.8:27b (17 GB) | Schnell und für viele Aufgaben gut |
+| Mac mit 16 GB Unified Memory | gemma4:e2b-it-qat, mit wenig offenen Programmen auch gemma4:12b | Einfache Aufgaben |
+| Mac mit 32 GB Unified Memory oder mehr | gemma4:26b (17 GB) | Gut, Tempo je nach Chip |
+
+Die Tabelle ist eine Orientierung, Stand Dezember 2026. Neue Modelle erscheinen ständig, die Rechnung dahinter bleibt gleich. Bei Macs steht nicht der ganze Speicher für das Modell bereit, weil das System und deine Programme mitessen.
+
+> **Tipp:** Du kennst deine Ausstattung nicht? Unter Windows drückst du `Strg` + `Umschalt` + `Esc` und klickst auf **Leistung**. Bei **Arbeitsspeicher** steht der RAM, bei **GPU** unter „Dedizierter GPU-Speicher“ der VRAM. Auf dem Mac hilft das Apfel-Menü, **Über diesen Mac**.
+
+## Wenn du etwas kaufen willst
+
+Probier zuerst mit dem Rechner, den du hast. Erst wenn du weißt, welches Modell deine Aufgabe löst, weißt du auch, wie viel Speicher du brauchst.
+
+- **PC mit Grafikkarte:** Achte zuerst auf den VRAM, dann auf das Modell der Karte. 16 GB sind ein vernünftiger Einstieg, 24 GB oder mehr geben Spielraum. Am unkompliziertesten sind Karten von NVIDIA, neuere AMD-Karten gehen ebenfalls.
+- **Mac oder KI-PC mit Unified Memory:** Leise, sparsam und viel Platz für große Modelle. Der Speicher ist meist fest verbaut, kauf also gleich genug.
+- **Festplatte:** Plane 50 bis 100 GB freien Platz auf einer SSD ein, denn du wirst mehrere Modelle ausprobieren.
+
+Eine **NPU** oder das Etikett „KI-PC“ reicht als Kaufgrund nicht. Entscheidend bleiben Größe und Tempo des Speichers, und nicht jedes Programm nutzt die NPU.
+
+> **Aufgabe:** Schau nach, wie viel RAM und VRAM dein Rechner hat, und such dir aus der Tabelle ein Modell aus. Du brauchst es in der nächsten Lektion.
+
+## Was du gelernt hast
+
+- Die Speichergröße bestimmt, welches Modell läuft, die Bandbreite bestimmt das Tempo
+- VRAM ist schnell und knapp, Unified Memory groß und mittelschnell bis schnell, RAM groß und langsam
+- Ein Q4-Modell braucht rund 0,6 GB pro Milliarde Parameter, dazu Reserve
+- MoE-Modelle laufen auch ohne starke Grafikkarte oft erträglich
+
+## Nächste Lektion
+
+Jetzt wird es praktisch: Du installierst Ollama, lädst dein Modell herunter und ziehst dann das Netzwerkkabel.
+
+## Quellen
+
+- Bandbreiten: [Apple Mac Studio](https://www.apple.com/mac-studio/specs/), [Apple MacBook Pro](https://www.apple.com/macbook-pro/specs/), [NVIDIA DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/)
+- Modellgrößen: [Ollama-Modellübersicht](https://ollama.com/library)
+- Unterstützte Grafikkarten: [Ollama-Dokumentation](https://docs.ollama.com/gpu)
+- Eigene Messung vom 29.12.2026 mit Ollama 0.40 und einer Kontextlänge von 4.096 Token

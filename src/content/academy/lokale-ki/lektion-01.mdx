@@ -1,0 +1,70 @@
+---
+title: "Was lokale KI bedeutet"
+course: "lokale-ki"
+lesson_number: 1
+description: "Was beim lokalen Betrieb anders ist, ob es wirklich offline geht und wofür sich ein kleineres Modell lohnt."
+video_url: ""
+---
+
+Wenn du ChatGPT oder Claude etwas fragst, rechnet nicht dein Computer. Deine Frage reist in ein Rechenzentrum, dort entsteht die Antwort, und sie kommt zurück. Bei **lokaler KI** entfällt die Reise: Das Sprachmodell liegt als Datei auf deiner Festplatte, und dein eigener Rechner erzeugt die Antwort.
+
+## Ein Modell ist eine Datei
+
+Ein Sprachmodell besteht aus Milliarden gelernter Zahlen, den **Parametern**. Bei manchen Modellen darfst du diese Zahlen herunterladen. Sie heißen **Open-Weights-Modelle**. Bekannte Familien sind Gemma von Google, Qwen von Alibaba, Mistral aus Frankreich und gpt-oss von OpenAI.
+
+Du brauchst also zwei Dinge:
+
+- **Das Modell:** eine Datei, meist zwischen 3 und 25 GB groß.
+- **Ein Programm, das es ausführt:** In diesem Kurs ist das **Ollama**. Es ist kostenlos und läuft unter Windows, macOS und Linux.
+
+Die großen Modelle hinter ChatGPT, Claude und Gemini gibt es nicht zum Herunterladen.
+
+## Geht das wirklich offline?
+
+Ja. Internet brauchst du nur, um das Programm und das Modell einmal herunterzuladen. Danach kannst du das Netzwerkkabel ziehen, und es antwortet weiter. In Lektion 3 probierst du genau das aus.
+
+Das hat auch eine Kehrseite: Das Modell kennt nur, was es im Training gelernt hat. Es sucht nicht von selbst im Internet, und neue Leitlinien oder geänderte Abrechnungsziffern kennt es nicht.
+
+> **Gut zu wissen:** Das Modell lernt nicht aus deinen Eingaben. Die Datei bleibt unverändert, egal was du schreibst. Der Chatverlauf kann aber auf deinem Rechner gespeichert werden. Darum geht es in Lektion 4.
+
+## Lokal oder Cloud?
+
+| | Lokales Modell | Frontier-Modell in der Cloud |
+|---|---|---|
+| Wo gerechnet wird | Auf deinem Rechner | Beim Anbieter |
+| Ohne Internet | Funktioniert | Funktioniert nicht |
+| Kosten | Hardware und Strom | Abo oder Abrechnung nach Verbrauch |
+| Leistung | Gut bei klar umrissenen Aufgaben | Deutlich besser bei schwierigen Aufgaben |
+| Lange Dokumente | Vom Speicher begrenzt | Meist kein Problem |
+| Wartung | Machst du | Macht der Anbieter |
+
+**Frontier-Modelle** sind die jeweils leistungsfähigsten Modelle der großen Anbieter. Dass ein Modell, das auf eine Grafikkarte passt, da nicht mithält, ist kein Fehler. Die Frage ist, ob es für deine Aufgabe reicht.
+
+## Wofür es sich eignet
+
+**Gut geeignet** sind Aufgaben, bei denen alles Nötige schon im Text steht:
+
+- einen Text kürzen, umformulieren oder in einfache Sprache übertragen
+- aus einem Schreiben Absender, Datum und Betreff herausziehen
+- Dokumente nach festen Kategorien sortieren
+- aus Stichpunkten einen Briefentwurf machen
+
+**Schlecht geeignet** sind Aufgaben, bei denen Wissen und langes Nachdenken zählen:
+
+- medizinische Fachfragen beantworten
+- größere Programme bauen
+- viele lange Dokumente gleichzeitig vergleichen
+
+Zwei Programme aus den Projects zeigen, wie das im Alltag aussieht: [FaxFinity](/forge/faxfinity) lässt ein lokales Modell eingehende Faxe lesen und sinnvoll benennen. Der [Medical Scribe](/forge/medical-scribe) schreibt Gespräche auf dem eigenen Rechner mit. Beide haben eine eng umrissene Aufgabe, und bei beiden sollen die Daten im Haus bleiben.
+
+> **Wichtig:** Auch lokale Modelle erfinden Dinge, kleine sogar häufiger als große. Lokal heißt, dass die Daten bei dir bleiben. Ob die Antwort stimmt, musst du trotzdem prüfen.
+
+## Was du gelernt hast
+
+- Ein lokales Modell ist eine Datei, die dein eigener Rechner ausführt
+- Internet brauchst du nur für den Download
+- Es ist schwächer als ein Frontier-Modell, reicht aber für viele klar umrissene Aufgaben
+
+## Nächste Lektion
+
+Ob das Spaß macht oder zur Geduldsprobe wird, entscheidet dein Rechner. Als Nächstes geht es um VRAM, Unified Memory und die Frage, was mit deinem Gerät möglich ist.
